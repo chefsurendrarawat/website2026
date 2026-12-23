@@ -1,20 +1,37 @@
 ---
 const orgs = [
-  { name: "American Culinary Federation", logo: "/images/logos/acf.png" },
-  { name: "Oberoi Hotels", logo: "/images/logos/oberoi-hotels.png" },
-  { name: "Indian Culinary Forum", logo: "/images/logos/indian-culinary-forum.png" },
-  { name: "Chefs Guild India", logo: "/images/logos/chefs-guild-india.png" },
-  { name: "World Chefs", logo: "/images/logos/world-chefs.jpg" },
-  { name: "Veggie Fest", logo: "/images/logos/veggie-fest.png" },
+  { name: 'American Culinary Federation', logo: '/images/logos/acf.webp', w: 160, h: 140 },
+  { name: 'The Oberoi Group', logo: '/images/logos/oberoi-hotels.webp', w: 205, h: 140 },
+  { name: 'Indian Culinary Forum', logo: '/images/logos/indian-culinary-forum.webp', w: 144, h: 140 },
+  { name: 'Chefs Guild of India', logo: '/images/logos/chefs-guild-india.webp', w: 152, h: 140 },
+  { name: 'Worldchefs', logo: '/images/logos/world-chefs.webp', w: 199, h: 140 },
+  { name: 'Veggie Fest Chicago', logo: '/images/logos/veggie-fest.webp', w: 187, h: 140 },
 ]
 ---
-<section aria-hidden="true" class="py-8 md:py-12 overflow-hidden bg-white">
-  <div class="ticker-mask">
-    <div class="flex animate-ticker">
-      {[...orgs, ...orgs].map(org => (
-        <div class="flex-shrink-0 mx-8 md:mx-12 flex items-center gap-3 opacity-70 hover:opacity-100 transition-opacity">
-          <img src={org.logo} alt={org.name} class="h-10 md:h-14 w-auto object-contain" loading="lazy" />
-          <span class="text-sm font-medium text-mountain-teal hidden md:block">{org.name}</span>
+<section aria-label="Culinary affiliations and organizations" class="py-10 sm:py-12 bg-glacial-frost border-y border-mountain-teal/12 overflow-hidden">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6 text-center">
+    <p class="editorial-eyebrow">Guilds, Hospitality Houses &amp; Culinary Institutions</p>
+  </div>
+
+  <div class="marquee-wrapper marquee-mask">
+    <div class="animate-marquee items-center">
+      {[...orgs, ...orgs].map((org, idx) => (
+        <div
+          aria-hidden={idx >= orgs.length ? 'true' : undefined}
+          class="shrink-0 mx-7 sm:mx-11 flex items-center gap-3.5 opacity-85 hover:opacity-100 transition-opacity"
+        >
+          <img
+            src={org.logo}
+            alt={idx < orgs.length ? org.name : ''}
+            width={org.w}
+            height={org.h}
+            loading="lazy"
+            decoding="async"
+            class="h-10 sm:h-12 w-auto object-contain"
+          />
+          <span class="text-xs sm:text-sm font-semibold tracking-wide text-glacial-slate whitespace-nowrap">
+            {org.name}
+          </span>
         </div>
       ))}
     </div>

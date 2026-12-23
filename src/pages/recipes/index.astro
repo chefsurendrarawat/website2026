@@ -2,77 +2,276 @@
 import Layout from '@/layouts/Layout.astro'
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
-import { fetchSanity, urlFor } from '@/lib/sanity'
+import RecipeModal from '@/components/RecipeModal.astro'
+import { fetchSanity, sanityImageUrl } from '@/lib/sanity'
 import { dishesQuery, siteSettingsQuery } from '@/lib/queries'
 
-const dishes = await fetchSanity(dishesQuery) as any[]
-const settings = await fetchSanity(siteSettingsQuery)
+const [dishes, settings] = await Promise.all([
+  fetchSanity<any[]>(dishesQuery),
+  fetchSanity<any>(siteSettingsQuery),
+])
+
+const safeDishes = dishes || []
+const rawCategories = Array.from(new Set(safeDishes.map((d: any) => d.category).filter(Boolean))) as string[]
+
+const categoryLabel = (cat: string) => (cat === 'Dessert' ? 'Patisserie & Desserts' : cat)
+
+const recipeListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: "Chef Surendra Rawat's Signature Himalayan & Patisserie Recipes",
+  numberOfItems: safeDishes.length,
+  itemListElement: safeDishes.map((d: any, i: number) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Recipe',
+      name: d.name,
+      description: d.description || undefined,
+      image: d.image ? sanityImageUrl(d.image, 800, 600) : undefined,
+      author: { '@type': 'Person', name: 'Chef Surendra Rawat' },
+      recipeCuisine: d.cuisine || d.category || 'Himalayan',
+      recipeCategory: d.course || d.category || undefined,
+      recipeYield: d.servings || undefined,
+      recipeIngredient: Array.isArray(d.ingredients) ? d.ingredients : undefined,
+      recipeInstructions: Array.isArray(d.steps)
+        ? d.steps.map((s: string) => ({ '@type': 'HowToStep', text: s }))
+        : undefined,
+    },
+  })),
+}
 ---
-<Layout title="Himalayan Recipes by Chef Surendra Rawat | Authentic Indian Cuisine" description="Explore authentic Himalayan, Indian, and Nepalese recipes by Chef Surendra Rawat. Traditional Uttarakhand dishes, North Indian classics, and French-inspired desserts." canonical="https://chefsurendrarawat.com/recipes">
+<Layout
+  title="Signature Himalayan Recipes | Chef Surendra Rawat"
+  description="Explore Chef Surendra Rawat’s curated collection of authentic Uttarakhand Himalayan dishes, North Indian classics, and French-inspired patisserie recipes."
+  canonical="https://chefsurendrarawat.com/recipes"
+>
   <Header slot="header" />
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Chef Surendra Rawat's Signature Recipes","numberOfItems":dishes.length,"itemListElement":dishes.map((d:any,i:number)=>({"@type":"ListItem","position":i+1,"name":d.name,"description":d.description}))})} />
+    <script type="application/ld+json" set:html={JSON.stringify(recipeListJsonLd)} />
   </Fragment>
 
-  <section class="py-20 md:py-28 px-4 bg-gradient-to-br from-sky-50 to-white text-center">
-    <div class="container mx-auto max-w-4xl space-y-4 reveal">
-      <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">From My Kitchen to Yours</span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-himalayan-blue via-royal-blue to-mountain-teal bg-clip-text text-transparent pb-2">Signature Creations</h1>
-      <p class="text-lg text-slate-700 max-w-3xl mx-auto">A curated selection of dishes that define my culinary journey—blending traditional Himalayan ingredients with modern techniques.</p>
+  <!-- Editorial Header -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-glacial-frost to-snow-white border-b border-mountain-teal/10">
+    <div class="mx-auto max-w-4xl text-center space-y-4">
+      <p class="editorial-eyebrow">From Uttarakhand To Your Kitchen</p>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
+        Signature Creations
+      </h1>
+      <p class="text-base sm:text-lg text-muted-slate max-w-2xl mx-auto leading-relaxed">
+        Select any creation to open the full ingredient ledger, method, and Chef Surendra’s kitchen notes — or filter by culinary tradition.
+      </p>
+
+      <!-- Category Filter Pills -->
+      {rawCategories.length > 0 && (
+        <div
+          id="recipe-filters"
+          role="group"
+          aria-label="Filter recipes by category"
+          class="flex flex-wrap items-center justify-center gap-2.5 pt-4"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-glacial-slate text-snow-white border border-glacial-slate"
+          >
+            All Creations ({safeDishes.length})
+          </button>
+          {rawCategories.map((cat) => {
+            const count = safeDishes.filter((d: any) => d.category === cat).length
+            return (
+              <button
+                type="button"
+                data-filter={cat}
+                aria-pressed="false"
+                class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-snow-white text-glacial-slate border border-mountain-teal/20 hover:bg-ice-mist"
+              >
+                {categoryLabel(cat)} ({count})
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="container mx-auto max-w-7xl">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
-        {dishes.map((dish: any) => (
-          <details class="group glass-card rounded-xl overflow-hidden card-hover">
-            <summary class="cursor-pointer list-none">
-              <div class="relative h-56 overflow-hidden img-zoom">
-                {dish.image && <img src={urlFor(dish.image).width(600).height(400).url()} alt={dish.name} class="w-full h-full object-cover cursor-pointer" loading="lazy" data-lightbox />}
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-                <span class="absolute top-3 right-3 px-3 py-1 bg-himalayan-blue text-white text-xs font-semibold rounded-full">{dish.category}</span>
+  <!-- Recipes Grid -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
+    <div class="mx-auto max-w-7xl">
+      <p id="recipe-count-live" class="sr-only" aria-live="polite"></p>
+
+      <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {safeDishes.map((dish: any, i: number) => {
+          const thumb = dish.image ? sanityImageUrl(dish.image, 680, 480) : ''
+          const modalImg = dish.image ? sanityImageUrl(dish.image, 960, 620) : ''
+          const payload = JSON.stringify({
+            name: dish.name,
+            description: dish.description || '',
+            category: dish.category ? categoryLabel(dish.category) : '',
+            course: dish.course || '',
+            prepTime: dish.prepTime || '',
+            cookTime: dish.cookTime || '',
+            servings: dish.servings || '',
+            difficulty: dish.difficulty || '',
+            ingredients: dish.ingredients || [],
+            steps: dish.steps || [],
+            chefTip: dish.chefTip || '',
+            chefNotes: dish.chefNotes || [],
+            recipePdfUrl: dish.recipePdfUrl || '',
+            img: modalImg,
+          })
+
+          return (
+            <article
+              data-recipe-card
+              data-category={dish.category || 'Other'}
+              class={`reveal reveal-delay-${(i % 3) + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-glacial-frost img-zoom">
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt={dish.name}
+                    width="680"
+                    height="480"
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="w-full h-full object-cover"
+                  />
+                )}
+                {dish.category && (
+                  <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-glacial-slate">
+                    {categoryLabel(dish.category)}
+                  </span>
+                )}
+                {dish.course && (
+                  <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-saffron-tint/95 border border-saffron-gold/25 text-[11px] font-semibold text-saffron-deep">
+                    {dish.course}
+                  </span>
+                )}
               </div>
-              <div class="p-5">
-                <h2 class="text-xl font-bold text-gray-800 mb-2">{dish.name}</h2>
-                <p class="text-gray-600 text-sm line-clamp-2">{dish.description}</p>
-                <div class="flex flex-wrap gap-3 mt-3 text-xs text-slate-500">
-                  {dish.prepTime && <span>Prep: {dish.prepTime}</span>}
-                  {dish.difficulty && <span class="capitalize">{dish.difficulty}</span>}
-                  {dish.servings && <span>{dish.servings}</span>}
+
+              <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div class="space-y-2.5">
+                  <h2 class="font-serif text-2xl sm:text-[1.65rem] font-semibold text-glacial-slate leading-snug">
+                    {dish.name}
+                  </h2>
+                  {dish.description && (
+                    <p class="text-sm text-muted-slate leading-relaxed line-clamp-3">{dish.description}</p>
+                  )}
                 </div>
-                <p class="mt-3 text-himalayan-blue text-sm font-semibold group-open:hidden">View Recipe &rarr;</p>
-                <p class="mt-3 text-himalayan-blue text-sm font-semibold hidden group-open:block">Close &times;</p>
+
+                <div class="space-y-4">
+                  <div class="flex flex-wrap gap-2 text-xs text-mountain-teal font-medium">
+                    {dish.prepTime && (
+                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
+                        Prep: {dish.prepTime}
+                      </span>
+                    )}
+                    {dish.cookTime && (
+                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
+                        Cook: {dish.cookTime}
+                      </span>
+                    )}
+                    {dish.difficulty && (
+                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
+                        {dish.difficulty}
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="pt-3.5 border-t border-mountain-teal/10 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      data-recipe-trigger
+                      data-recipe-json={payload}
+                      class="inline-flex items-center gap-2 text-sm font-semibold text-glacial-slate hover:text-mountain-teal transition-colors cursor-pointer"
+                    >
+                      Open Full Recipe
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </button>
+
+                    {dish.recipePdfUrl && (
+                      <a
+                        href={dish.recipePdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs font-semibold text-saffron-deep hover:text-glacial-slate underline underline-offset-4"
+                      >
+                        PDF Card
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
-            </summary>
-            <div class="px-5 pb-5 border-t border-gray-100 pt-4 space-y-4">
-              {dish.ingredients?.length > 0 && (
-                <div>
-                  <h3 class="font-semibold text-himalayan-blue mb-2">Ingredients</h3>
-                  <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
-                    {dish.ingredients.map((ing: string) => <li>{ing}</li>)}
-                  </ul>
-                </div>
-              )}
-              {dish.steps?.length > 0 && (
-                <div>
-                  <h3 class="font-semibold text-himalayan-blue mb-2">Steps</h3>
-                  <ol class="list-decimal list-inside text-sm text-slate-700 space-y-2">
-                    {dish.steps.map((step: string) => <li>{step}</li>)}
-                  </ol>
-                </div>
-              )}
-              {dish.chefTip && (
-                <div class="bg-gold-accent/10 rounded-lg p-3 border border-gold-accent/20">
-                  <p class="text-sm text-slate-700"><span class="font-semibold text-gold-accent">Chef's Tip:</span> {dish.chefTip}</p>
-                </div>
-              )}
-            </div>
-          </details>
-        ))}
+            </article>
+          )
+        })}
       </div>
     </div>
   </section>
 
+  <!-- ACF Official PDF Recipes Callout -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-t border-mountain-teal/10">
+    <div class="mx-auto max-w-5xl rounded-3xl bg-snow-white border border-mountain-teal/15 p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <p class="editorial-eyebrow">Official ACF Publications</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-glacial-slate">
+          Downloadable ACF Chicago Recipe PDFs
+        </h2>
+        <p class="text-sm text-muted-slate">
+          Access Chef Surendra’s published Chicken Tikka and Saag Paneer PDFs directly from the ACF archive.
+        </p>
+      </div>
+      <a
+        href="/acf"
+        class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+      >
+        Explore ACF Recipes →
+      </a>
+    </div>
+  </section>
+
   <Footer slot="footer" settings={settings} />
+  <RecipeModal />
 </Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#recipe-filters .filter-pill')
+  const cards = document.querySelectorAll<HTMLElement>('[data-recipe-card]')
+  const live = document.getElementById('recipe-count-live')
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter || 'all'
+      let visibleCount = 0
+
+      buttons.forEach((b) => {
+        const active = b === btn
+        b.setAttribute('aria-pressed', String(active))
+        b.classList.toggle('bg-glacial-slate', active)
+        b.classList.toggle('text-snow-white', active)
+        b.classList.toggle('border-glacial-slate', active)
+        b.classList.toggle('bg-snow-white', !active)
+        b.classList.toggle('text-glacial-slate', !active)
+        b.classList.toggle('border-mountain-teal/20', !active)
+      })
+
+      cards.forEach((card) => {
+        const match = target === 'all' || card.dataset.category === target
+        card.classList.toggle('hidden', !match)
+        if (match) {
+          visibleCount++
+          card.classList.add('is-visible')
+        }
+      })
+
+      if (live) {
+        live.textContent = `Showing ${visibleCount} recipes`
+      }
+    })
+  })
+</script>

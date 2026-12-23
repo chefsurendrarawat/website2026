@@ -1,0 +1,233 @@
+---
+// Reusable frosted snow-white Recipe Detail Dialog (native <dialog closedby="any">)
+---
+<dialog id="recipe-dialog" closedby="any" aria-labelledby="recipe-modal-title">
+  <div class="rounded-3xl bg-snow-white border border-mountain-teal/15 shadow-2xl overflow-hidden max-w-2xl w-[92vw] max-h-[88dvh] flex flex-col">
+    <!-- Top Media Header -->
+    <div class="relative shrink-0 bg-glacial-frost">
+      <img
+        id="rm-img"
+        src=""
+        alt=""
+        width="800"
+        height="480"
+        class="w-full h-56 sm:h-64 object-cover"
+      />
+      <div class="absolute inset-x-0 top-0 p-4 flex items-center justify-between gap-2">
+        <span
+          id="rm-category"
+          class="inline-flex items-center px-3.5 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-xs font-semibold uppercase tracking-[0.14em] text-glacial-slate"
+        ></span>
+        <form method="dialog">
+          <button
+            type="submit"
+            autofocus
+            aria-label="Close recipe"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-glacial-slate hover:bg-glacial-slate hover:text-snow-white transition-colors shadow-sm"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scrollable Recipe Content -->
+    <div class="overflow-y-auto p-6 sm:p-8 space-y-6 text-muted-slate">
+      <div class="space-y-2.5">
+        <h2 id="recipe-modal-title" class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate leading-tight"></h2>
+        <p id="rm-description" class="text-sm sm:text-base leading-relaxed"></p>
+      </div>
+
+      <!-- Meta strip -->
+      <div id="rm-meta" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+      <!-- Ingredients -->
+      <div id="rm-ingredients-wrap" class="hidden space-y-3 pt-2 border-t border-mountain-teal/12">
+        <h3 class="editorial-eyebrow">Ingredients</h3>
+        <ul id="rm-ingredients" class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-glacial-slate"></ul>
+      </div>
+
+      <!-- Steps -->
+      <div id="rm-steps-wrap" class="hidden space-y-3 pt-2 border-t border-mountain-teal/12">
+        <h3 class="editorial-eyebrow">Method</h3>
+        <ol id="rm-steps" class="space-y-3 text-sm leading-relaxed"></ol>
+      </div>
+
+      <!-- Chef's Tip -->
+      <div id="rm-tip-wrap" class="hidden rounded-2xl bg-saffron-tint border border-saffron-gold/25 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-saffron-deep mb-1.5">Chef Surendra's Note</p>
+        <p id="rm-tip" class="text-sm text-glacial-slate leading-relaxed"></p>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="pt-4 border-t border-mountain-teal/12 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            id="rm-pdf-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-glacial-slate text-snow-white text-xs font-semibold hover:bg-mountain-teal transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download Recipe PDF
+          </a>
+          <button
+            type="button"
+            id="rm-print-btn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ice-mist text-glacial-slate border border-mountain-teal/15 text-xs font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Print Recipe Card
+          </button>
+        </div>
+        <a href="/contact" class="text-xs font-semibold text-mountain-teal hover:text-glacial-slate underline underline-offset-4">
+          Request this dish for private dining →
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('recipe-dialog') as HTMLDialogElement | null
+  const imgEl = document.getElementById('rm-img') as HTMLImageElement | null
+  const catEl = document.getElementById('rm-category')
+  const titleEl = document.getElementById('recipe-modal-title')
+  const descEl = document.getElementById('rm-description')
+  const metaEl = document.getElementById('rm-meta')
+  const ingWrap = document.getElementById('rm-ingredients-wrap')
+  const ingList = document.getElementById('rm-ingredients')
+  const stepsWrap = document.getElementById('rm-steps-wrap')
+  const stepsList = document.getElementById('rm-steps')
+  const tipWrap = document.getElementById('rm-tip-wrap')
+  const tipEl = document.getElementById('rm-tip')
+  const pdfLink = document.getElementById('rm-pdf-link') as HTMLAnchorElement | null
+  const printBtn = document.getElementById('rm-print-btn')
+
+  function openRecipe(payload: any) {
+    if (!dialog) return
+    if (titleEl) titleEl.textContent = payload.name || ''
+    if (descEl) descEl.textContent = payload.description || ''
+    if (catEl) {
+      catEl.textContent = payload.category || payload.course || 'Signature'
+      catEl.classList.toggle('hidden', !catEl.textContent)
+    }
+    if (imgEl) {
+      if (payload.img) {
+        imgEl.src = payload.img
+        imgEl.alt = payload.name || ''
+        imgEl.classList.remove('hidden')
+      } else {
+        imgEl.classList.add('hidden')
+      }
+    }
+
+    if (metaEl) {
+      metaEl.replaceChildren()
+      const chips = [
+        payload.prepTime && { label: 'Prep', val: payload.prepTime },
+        payload.cookTime && { label: 'Cook', val: payload.cookTime },
+        payload.servings && { label: 'Serves', val: payload.servings },
+        payload.difficulty && { label: 'Level', val: payload.difficulty },
+      ].filter(Boolean) as { label: string; val: string }[]
+
+      chips.forEach((c) => {
+        const box = document.createElement('div')
+        box.className = 'rounded-xl bg-glacial-frost border border-mountain-teal/10 px-3 py-2.5'
+        const lbl = document.createElement('p')
+        lbl.className = 'text-[10px] font-semibold uppercase tracking-[0.16em] text-mountain-teal'
+        lbl.textContent = c.label
+        const val = document.createElement('p')
+        val.className = 'text-xs sm:text-sm font-semibold text-glacial-slate mt-0.5'
+        val.textContent = c.val
+        box.append(lbl, val)
+        metaEl.append(box)
+      })
+    }
+
+    if (ingList && ingWrap) {
+      ingList.replaceChildren()
+      const ings: string[] = Array.isArray(payload.ingredients) ? payload.ingredients : []
+      if (ings.length > 0) {
+        ings.forEach((item) => {
+          const li = document.createElement('li')
+          li.className = 'flex items-start gap-2'
+          const dot = document.createElement('span')
+          dot.className = 'mt-2 w-1.5 h-1.5 rounded-full bg-saffron-gold shrink-0'
+          const span = document.createElement('span')
+          span.textContent = item
+          li.append(dot, span)
+          ingList.append(li)
+        })
+        ingWrap.classList.remove('hidden')
+      } else {
+        ingWrap.classList.add('hidden')
+      }
+    }
+
+    if (stepsList && stepsWrap) {
+      stepsList.replaceChildren()
+      const steps: string[] = Array.isArray(payload.steps) ? payload.steps : []
+      if (steps.length > 0) {
+        steps.forEach((step, idx) => {
+          const li = document.createElement('li')
+          li.className = 'flex items-start gap-3'
+          const num = document.createElement('span')
+          num.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-ice-mist text-glacial-slate text-xs font-bold shrink-0 mt-0.5'
+          num.textContent = String(idx + 1)
+          const span = document.createElement('span')
+          span.textContent = step
+          li.append(num, span)
+          stepsList.append(li)
+        })
+        stepsWrap.classList.remove('hidden')
+      } else {
+        stepsWrap.classList.add('hidden')
+      }
+    }
+
+    const tipText = payload.chefTip || (Array.isArray(payload.chefNotes) ? payload.chefNotes.join(' ') : '')
+    if (tipWrap && tipEl) {
+      if (tipText) {
+        tipEl.textContent = tipText
+        tipWrap.classList.remove('hidden')
+      } else {
+        tipWrap.classList.add('hidden')
+      }
+    }
+
+    if (pdfLink) {
+      if (payload.recipePdfUrl) {
+        pdfLink.href = payload.recipePdfUrl
+        pdfLink.classList.remove('hidden')
+      } else {
+        pdfLink.classList.add('hidden')
+      }
+    }
+
+    dialog.showModal()
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-recipe-trigger]')
+    if (!trigger) return
+    const raw = trigger.getAttribute('data-recipe-json')
+    if (!raw) return
+    try {
+      openRecipe(JSON.parse(raw))
+    } catch {
+      // ignore malformed JSON
+    }
+  })
+
+  printBtn?.addEventListener('click', () => {
+    window.print()
+  })
+</script>

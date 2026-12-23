@@ -1,59 +1,169 @@
 ---
-const currentPath = Astro.url.pathname
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/'
+
 const navItems = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
+  { href: '/about', label: 'Story' },
   { href: '/recipes', label: 'Recipes' },
   { href: '/acf', label: 'ACF' },
-  { href: '/awards', label: 'Awards' },
+  { href: '/awards', label: 'Awards & Press' },
   { href: '/videos', label: 'Videos' },
   { href: '/book', label: 'Book' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/blog', label: 'Journal' },
 ]
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/'
+  return currentPath === href || currentPath.startsWith(`${href}/`)
+}
 ---
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl saturate-[180%] border-b border-white/30 shadow-[0_4px_24px_rgba(0,102,255,0.04)]">
-  <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-[72px]">
-    <a href="/" class="flex items-center gap-2 shrink-0">
-      <img src="/icon-192.jpg" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-himalayan-blue/20" width="36" height="36" />
-      <span class="font-serif font-bold text-himalayan-blue text-lg hidden sm:inline">Chef Surendra</span>
+<header class="fixed top-0 inset-x-0 z-50 bg-snow-white/85 backdrop-blur-xl border-b border-mountain-teal/12">
+  <nav aria-label="Primary" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 md:h-[76px] flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-3 shrink-0 group">
+      <img
+        src="/icon-192.webp"
+        alt="Chef Surendra Rawat"
+        width="40"
+        height="40"
+        loading="eager"
+        class="w-9 h-9 md:w-10 md:h-10 rounded-full object-cover ring-1 ring-mountain-teal/25 group-hover:ring-saffron-gold/70 transition-all"
+      />
+      <div class="leading-tight">
+        <span class="block font-serif text-lg md:text-xl font-semibold tracking-[-0.01em] text-glacial-slate">
+          Chef Surendra Rawat
+        </span>
+        <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.2em] text-mountain-teal">
+          Himalayan Culinary Studio
+        </span>
+      </div>
     </a>
-    <ul class="hidden lg:flex items-center gap-1">
-      {navItems.map(item => (
-        <li>
-          <a href={item.href} class:list={["px-3 py-2 rounded-lg text-sm font-medium transition-colors", currentPath === item.href ? "bg-himalayan-blue/10 text-himalayan-blue" : "text-slate-600 hover:text-himalayan-blue hover:bg-slate-50"]}>
-            {item.label}
-          </a>
-        </li>
-      ))}
+
+    <!-- Desktop Links -->
+    <ul class="hidden xl:flex items-center gap-1">
+      {navItems.map((item) => {
+        const active = isActive(item.href)
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'px-3.5 py-2 rounded-full text-sm font-medium transition-colors',
+                active
+                  ? 'bg-ice-mist text-glacial-slate font-semibold'
+                  : 'text-muted-slate hover:text-glacial-slate hover:bg-glacial-frost',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        )
+      })}
     </ul>
-    <div class="flex items-center gap-3">
-      <a href="/contact" class="hidden md:inline-flex px-5 py-2 bg-himalayan-blue text-white text-sm font-semibold rounded-full hover:bg-mountain-teal transition-colors shadow-sm">Inquire</a>
-      <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors" aria-label="Open menu" aria-expanded="false">
-        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href="/contact"
+        aria-current={isActive('/contact') ? 'page' : undefined}
+        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors shadow-xs"
+      >
+        Inquire
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-nav-open"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-nav-drawer"
+        aria-expanded="false"
+        class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-glacial-frost text-glacial-slate border border-mountain-teal/15 hover:bg-ice-mist transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
     </div>
   </nav>
-  <div id="mobile-menu" class="lg:hidden hidden border-t border-gray-100 bg-white">
-    <ul class="px-4 py-3 space-y-1">
-      {navItems.map(item => (
-        <li>
-          <a href={item.href} class:list={["block px-4 py-3 rounded-lg text-sm font-medium transition-colors", currentPath === item.href ? "bg-himalayan-blue/10 text-himalayan-blue" : "text-slate-600 hover:bg-slate-50"]}>
-            {item.label}
-          </a>
-        </li>
-      ))}
-      <li><a href="/contact" class="block px-4 py-3 mt-2 bg-himalayan-blue text-white text-center text-sm font-semibold rounded-lg">Inquire</a></li>
-    </ul>
-  </div>
 </header>
-<div class="h-16 md:h-[72px]"></div>
+
+<!-- Accessible Native Modal Navigation Drawer (Light Snow-White Surface) -->
+<dialog id="mobile-nav-drawer" class="nav-drawer" closedby="any" aria-label="Site navigation">
+  <div class="h-full flex flex-col bg-snow-white text-glacial-slate">
+    <div class="flex items-center justify-between px-6 h-16 border-b border-mountain-teal/12">
+      <span class="font-serif text-xl font-semibold text-glacial-slate">Menu</span>
+      <form method="dialog">
+        <button
+          type="submit"
+          autofocus
+          aria-label="Close navigation menu"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ice-mist text-glacial-slate border border-mountain-teal/15 hover:bg-glacial-slate hover:text-snow-white transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-5 py-6">
+      <p class="editorial-eyebrow px-3 mb-3">30.0668° N → 41.8661° N</p>
+      <ul class="space-y-1.5">
+        {navItems.map((item) => {
+          const active = isActive(item.href)
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors',
+                  active
+                    ? 'bg-ice-mist text-glacial-slate font-semibold border border-mountain-teal/15'
+                    : 'text-muted-slate hover:bg-glacial-frost hover:text-glacial-slate',
+                ]}
+              >
+                <span>{item.label}</span>
+                {active && <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold" aria-hidden="true"></span>}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+
+    <div class="p-5 border-t border-mountain-teal/12 bg-glacial-frost/70 space-y-3">
+      <a
+        href="/contact"
+        class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+      >
+        Book Private Dining or Event
+      </a>
+      <p class="text-center text-xs text-muted-slate">
+        Executive Chef · India Palace, Wheaton IL
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Fixed header spacer -->
+<div class="h-16 md:h-[76px]" aria-hidden="true"></div>
+
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    const open = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!open));
-  });
+  const openBtn = document.getElementById('mobile-nav-open')
+  const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null
+
+  openBtn?.addEventListener('click', () => {
+    if (!drawer) return
+    drawer.showModal()
+    openBtn.setAttribute('aria-expanded', 'true')
+  })
+
+  drawer?.addEventListener('close', () => {
+    openBtn?.setAttribute('aria-expanded', 'false')
+  })
 </script>

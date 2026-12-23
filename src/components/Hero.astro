@@ -1,32 +1,132 @@
 ---
----
-<section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50/80 to-slate-100">
-  <!-- Liquid glass blobs -->
-  <div class="liquid-blob w-[400px] h-[400px] bg-himalayan-blue/20 top-20 right-10" style="animation-delay: 0s;"></div>
-  <div class="liquid-blob w-[500px] h-[500px] bg-sky-blue/30 bottom-10 left-10" style="animation-delay: 2s;"></div>
-  <div class="liquid-blob w-[300px] h-[300px] bg-gold-accent/15 top-1/2 left-1/3" style="animation-delay: 4s;"></div>
+interface Props {
+  subtitle?: string
+}
 
-  <div class="container mx-auto max-w-7xl grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
-    <div class="text-center lg:text-left space-y-6 animate-fade-in-up">
-      <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full">
-        <span class="text-sm md:text-base font-bold text-mountain-teal uppercase tracking-wider">Executive Chef | ACF Member</span>
+const {
+  subtitle = 'Bridging the ancestral flavors of Uttarakhand and the discipline of French patisserie into personalized fine dining across Chicagoland.',
+} = Astro.props
+
+const stats = [
+  { value: '16+ Years', label: 'Culinary Craftsmanship' },
+  { value: 'ACF 2026', label: 'Bronze Medalist' },
+  { value: 'The Oberoi', label: 'Hospitality Pedigree' },
+  { value: 'Author', label: 'The Mountain Kitchen' },
+]
+---
+<section id="hero" class="relative overflow-hidden bg-snow-white pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+  <!-- Subtle Atmospheric Himalayan Mountain Backdrop (Light Snow Fade) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <img
+      src="/himalayan-mountain-landscape.webp"
+      alt=""
+      width="1024"
+      height="1024"
+      loading="eager"
+      decoding="async"
+      class="w-full h-full object-cover object-center opacity-[0.14] scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-snow-white/80 via-snow-white/65 to-snow-white"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-snow-white/95 via-snow-white/75 to-glacial-frost/55"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- 12-Column Editorial Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Editorial Narrative (7 cols) -->
+      <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+        <!-- Coordinate Eyebrow -->
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-full bg-snow-white/90 border border-mountain-teal/15 shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold shrink-0" aria-hidden="true"></span>
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-mountain-teal">
+            30.0668° N, 79.0193° E — Uttarakhand &nbsp;→&nbsp; 41.8661° N, 88.1070° W — Wheaton, IL
+          </span>
+        </div>
+
+        <!-- Display Headline -->
+        <div class="space-y-3">
+          <p class="editorial-eyebrow text-saffron-deep">Executive Chef · Himalayan Culinary Artist</p>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.03]">
+            Chef Surendra
+            <span class="block italic font-medium text-mountain-teal">Rawat</span>
+          </h1>
+        </div>
+
+        <!-- Editorial Intro -->
+        <p class="text-base sm:text-lg lg:text-[1.125rem] text-muted-slate leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          {subtitle}
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+          <a
+            href="/recipes"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors shadow-sm"
+          >
+            Explore Signature Dishes
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-snow-white/90 text-glacial-slate border border-mountain-teal/25 text-sm font-semibold hover:bg-ice-mist hover:border-mountain-teal/45 transition-colors"
+          >
+            Inquire for Private Dining
+          </a>
+        </div>
       </div>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-        <span class="bg-gradient-to-r from-himalayan-blue via-royal-blue to-mountain-teal bg-clip-text text-transparent">Chef Surendra</span>
-        <br />
-        <span class="text-gold-accent">Rawat</span>
-      </h1>
-      <p class="text-lg md:text-xl text-slate-700 max-w-lg mx-auto lg:mx-0 leading-relaxed">Bringing Himalayan warmth and 16+ years of culinary artistry to every plate. Customization and personalization through Himalayan artistry.</p>
-      <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-        <a href="/recipes" class="px-8 py-4 bg-gradient-to-r from-himalayan-blue to-mountain-teal text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105">Explore My Dishes</a>
-        <a href="/contact" class="px-8 py-4 glass border-2 border-himalayan-blue/30 text-himalayan-blue font-semibold rounded-full hover:bg-himalayan-blue hover:text-white hover:border-himalayan-blue transition-all">Get in Touch</a>
+
+      <!-- Right Framed 4:5 Portrait (5 cols) -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-[400px] sm:max-w-[430px]">
+          <!-- Architectural Light Offset Backdrop Frame -->
+          <div
+            class="hidden sm:block absolute -top-4 -right-4 w-full h-full rounded-[2rem] border border-mountain-teal/20 bg-ice-mist/50"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Framed 4:5 Portrait -->
+          <div class="relative rounded-[2rem] bg-snow-white p-2.5 sm:p-3 border border-mountain-teal/15 shadow-[0_24px_60px_-24px_rgba(20,58,89,0.22)]">
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-glacial-frost">
+              <img
+                src="/chef-surendra-rawat-hero.webp"
+                alt="Chef Surendra Rawat, Executive Chef at India Palace Restaurant in Wheaton, Illinois"
+                width="1000"
+                height="1145"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            <!-- Floating Frosted Credential Card -->
+            <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 sm:right-6 frost-panel rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-saffron-tint border border-saffron-gold/30 flex items-center justify-center shrink-0">
+                <img src="/images/acf-logo.webp" alt="" width="28" height="25" loading="eager" class="w-6 h-auto object-contain" />
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-saffron-deep">Executive Chef</p>
+                <p class="font-serif text-base sm:text-lg font-semibold text-glacial-slate leading-snug truncate">
+                  India Palace · Wheaton, IL
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="relative mx-auto lg:mx-0 w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[450px] lg:h-[450px]">
-      <div class="absolute inset-[-20px] bg-gradient-to-br from-himalayan-blue/20 via-sky-blue/20 to-gold-accent/15 rounded-full blur-3xl animate-float"></div>
-      <div class="relative w-full h-full rounded-full overflow-hidden shadow-2xl ring-4 ring-white/50 glass-hero">
-        <img src="/chef-surendra-rawat-hero.jpg" alt="Chef Surendra Rawat" class="w-full h-full object-cover" loading="eager" />
-      </div>
+
+    <!-- Key Credentials Strip -->
+    <div class="mt-14 lg:mt-20 pt-8 border-t border-mountain-teal/12">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {stats.map((stat) => (
+          <div class="space-y-1">
+            <dt class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mountain-teal">{stat.label}</dt>
+            <dd class="font-serif text-2xl sm:text-3xl font-semibold text-glacial-slate">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>

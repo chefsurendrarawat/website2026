@@ -5,28 +5,52 @@ import Footer from '@/components/Footer.astro'
 import ACF from '@/components/ACF.astro'
 import { fetchSanity } from '@/lib/sanity'
 import { siteSettingsQuery } from '@/lib/queries'
-const settings = await fetchSanity(siteSettingsQuery)
+
+const settings = await fetchSanity<any>(siteSettingsQuery)
 ---
-<Layout title="American Culinary Federation | Chef Surendra Rawat - ACF Member Chicago" description="Chef Surendra Rawat's ACF membership, certifications, spotlight features, newsletter features, recipe contributions, and community cooking demonstrations." canonical="https://chefsurendrarawat.com/acf">
+<Layout
+  title="American Culinary Federation | Chef Surendra Rawat — ACF Chicago"
+  description="Chef Surendra Rawat’s American Culinary Federation (ACF) Chicago membership, 2026 Bronze Medal recognition, certifications, newsletter spotlights, and community cooking demonstrations."
+  canonical="https://chefsurendrarawat.com/acf"
+>
   <Header slot="header" />
 
-  <section class="py-20 md:py-28 px-4 bg-gradient-to-br from-[#FFF8E7] to-white text-center relative overflow-hidden">
-    <div class="liquid-blob w-[400px] h-[400px] bg-gold-accent/15 top-10 right-10"></div>
-    <div class="liquid-blob w-[350px] h-[350px] bg-gold-accent/10 bottom-10 left-10" style="animation-delay:3s;"></div>
-    <div class="container mx-auto max-w-4xl space-y-4 relative z-10 reveal">
-      <span class="glass-pill text-gold-accent text-sm font-bold">Professional Excellence</span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-gold-accent via-[#FFD700] to-gold-accent bg-clip-text text-transparent pb-2">American Culinary Federation</h1>
-      <p class="text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed">Active member and recognized contributor to the ACF Chicago Chapter — dedicated to professional excellence, community service, and culinary education.</p>
+  <!-- Editorial Header -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-saffron-tint/65 via-glacial-frost to-snow-white border-b border-mountain-teal/10">
+    <div class="mx-auto max-w-4xl text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-snow-white border border-saffron-gold/30">
+        <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold" aria-hidden="true"></span>
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-saffron-deep">Professional Excellence</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
+        American Culinary Federation
+      </h1>
+      <p class="text-base sm:text-lg text-muted-slate max-w-2xl mx-auto leading-relaxed">
+        Active member and recognized contributor to the ACF Chicago Chapter — advancing culinary craftsmanship, continuing education, and community outreach.
+      </p>
     </div>
   </section>
 
   <ACF />
 
-  <section class="py-16 px-4 bg-gradient-to-r from-gold-accent to-[#FFD700] text-center">
-    <div class="container mx-auto max-w-3xl space-y-6">
-      <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">Interested in ACF Collaborations?</h2>
-      <p class="text-white/90">For culinary demonstrations, educational events, or professional partnerships.</p>
-      <a href="/contact" class="inline-flex px-8 py-4 bg-white text-gold-accent font-semibold rounded-full hover:shadow-xl transition-all hover:scale-105">Get in Touch</a>
+  <!-- Collaboration CTA -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-t border-mountain-teal/10">
+    <div class="mx-auto max-w-4xl rounded-3xl bg-snow-white border border-saffron-gold/25 p-8 sm:p-14 text-center space-y-5 reveal">
+      <p class="editorial-eyebrow text-saffron-deep">Educational Workshops &amp; Partnerships</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate">
+        Interested in ACF Collaborations or Live Demos?
+      </h2>
+      <p class="text-sm sm:text-base text-muted-slate max-w-xl mx-auto leading-relaxed">
+        Available for culinary guild workshops, library demonstrations, charity fundraisers, and hospitality panels across Illinois.
+      </p>
+      <div class="pt-2">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+        >
+          Inquire About a Demonstration →
+        </a>
+      </div>
     </div>
   </section>
 

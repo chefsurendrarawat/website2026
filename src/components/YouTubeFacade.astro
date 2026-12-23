@@ -1,0 +1,43 @@
+---
+interface Props {
+  videoId: string
+  title: string
+  class?: string
+}
+
+const { videoId, title, class: className = '' } = Astro.props
+---
+<div class={`relative aspect-video w-full overflow-hidden bg-ice-mist ${className}`}>
+  <button
+    type="button"
+    data-yt-facade
+    data-yt-id={videoId}
+    data-yt-title={title}
+    aria-label={`Play video: ${title}`}
+    class="group relative block w-full h-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-mountain-teal"
+  >
+    <img
+      src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+      alt={title}
+      width="480"
+      height="360"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+    <span
+      class="absolute inset-0 bg-gradient-to-t from-glacial-slate/25 via-transparent to-transparent transition-opacity group-hover:opacity-75"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="absolute inset-0 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      <span class="w-15 h-15 rounded-full bg-snow-white/95 backdrop-blur-md border border-mountain-teal/20 shadow-lg flex items-center justify-center text-glacial-slate group-hover:scale-110 group-hover:bg-glacial-slate group-hover:text-snow-white transition-all duration-300">
+        <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </span>
+  </button>
+</div>

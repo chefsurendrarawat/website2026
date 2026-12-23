@@ -2,309 +2,412 @@
 import Layout from '@/layouts/Layout.astro'
 import Header from '@/components/Header.astro'
 import Hero from '@/components/Hero.astro'
+import OrganizationsTicker from '@/components/OrganizationsTicker.astro'
 import BookBanner from '@/components/BookBanner.astro'
 import BookAd from '@/components/BookAd.astro'
-import OrganizationsTicker from '@/components/OrganizationsTicker.astro'
 import SocialBanner from '@/components/SocialBanner.astro'
 import Footer from '@/components/Footer.astro'
-import { fetchSanity, urlFor } from '@/lib/sanity'
+import YouTubeFacade from '@/components/YouTubeFacade.astro'
+import RecipeModal from '@/components/RecipeModal.astro'
+import { fetchSanity, sanityImageUrl } from '@/lib/sanity'
 import { getYouTubeId } from '@/lib/youtube'
-import { dishesQuery, reviewsQuery, featuredVideosQuery, videosQuery, pressQuery, siteSettingsQuery } from '@/lib/queries'
+import {
+  dishesQuery,
+  reviewsQuery,
+  featuredVideosQuery,
+  videosQuery,
+  pressQuery,
+  siteSettingsQuery,
+} from '@/lib/queries'
 
-const dishes = await fetchSanity(dishesQuery) as any[]
-const reviews = await fetchSanity(reviewsQuery) as any[]
-const featuredVideos = await fetchSanity(featuredVideosQuery) as any[]
-const allVideos = await fetchSanity(videosQuery) as any[]
-const videos = featuredVideos.length > 0 ? featuredVideos : allVideos.slice(0, 3)
-const press = await fetchSanity(pressQuery) as any[]
-const settings = await fetchSanity(siteSettingsQuery)
+const [dishes, reviews, featuredVideos, allVideos, press, settings] = await Promise.all([
+  fetchSanity<any[]>(dishesQuery),
+  fetchSanity<any[]>(reviewsQuery),
+  fetchSanity<any[]>(featuredVideosQuery),
+  fetchSanity<any[]>(videosQuery),
+  fetchSanity<any[]>(pressQuery),
+  fetchSanity<any>(siteSettingsQuery),
+])
+
+const safeDishes = dishes || []
+const safeReviews = reviews || []
+const safePress = press || []
+const videos = (featuredVideos && featuredVideos.length > 0 ? featuredVideos : (allVideos || []).slice(0, 3)).filter(
+  (v: any) => Boolean(getYouTubeId(v?.youtubeUrl || ''))
+)
 
 const faqs = [
-  { q: "What areas do you serve?", a: "Chicago metro including Wheaton, Naperville, Glen Ellyn, Lombard, and all of DuPage County. For larger events, available throughout Illinois." },
-  { q: "How far in advance should I book?", a: "2-4 weeks for private dining, 4-6 weeks for catering. Last-minute requests accommodated when possible." },
-  { q: "Do you accommodate dietary restrictions?", a: "Yes — vegetarian, vegan, gluten-free, dairy-free, nut allergies, and other dietary needs." },
-  { q: "What is the minimum guest count?", a: "No minimum for private dining. Catering typically serves groups of 20+." },
-  { q: "Do you offer tasting sessions?", a: "Yes, available for events of 50+ guests to ensure the menu matches your vision." },
+  {
+    q: 'What areas across Chicagoland do you serve?',
+    a: 'Chef Surendra serves Wheaton, Naperville, Glen Ellyn, Lombard, Oak Brook, and all of DuPage County, with availability throughout the Greater Chicago metro area and Illinois for destination events.',
+  },
+  {
+    q: 'How far in advance should I inquire for private dining or catering?',
+    a: 'We recommend booking 2–4 weeks ahead for bespoke private dining and 4–6 weeks ahead for curated catering or culinary demonstrations. Last-minute dates are accommodated whenever the kitchen schedule permits.',
+  },
+  {
+    q: 'Do you tailor menus for dietary preferences?',
+    a: 'Every menu is personalized. Vegetarian, vegan, gluten-free, dairy-free, and allergen-conscious tasting courses are crafted with authentic Himalayan and Indian techniques.',
+  },
+  {
+    q: 'What is the typical guest count for private events?',
+    a: 'Private chef dinners welcome intimate tables starting from 2 guests. Curated event catering typically serves gatherings of 20 guests or more.',
+  },
+  {
+    q: 'Are menu tastings available prior to major celebrations?',
+    a: 'Yes — private tasting sessions are available for weddings, galas, and milestone celebrations of 50 or more guests.',
+  },
 ]
 ---
-<Layout>
+<Layout
+  title="Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL"
+  description="Executive Chef at India Palace Restaurant in Wheaton, IL. ACF Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen — bringing Himalayan heritage and French patisserie to Chicagoland."
+  canonical="https://chefsurendrarawat.com/"
+>
   <Header slot="header" />
 
-  <!-- 1. Hero -->
-  <Hero />
+  <!-- 1. Editorial 12-Column Split Hero -->
+  <Hero subtitle={settings?.heroSubtitle} />
 
-  <div class="h-px bg-gradient-to-r from-transparent via-gold-accent/30 to-transparent"></div>
-
-  <!-- 2. Book Banner -->
-  <BookBanner />
-
-  <div class="h-px bg-gradient-to-r from-transparent via-himalayan-blue/20 to-transparent"></div>
-
-  <!-- 3. Organizations Ticker -->
+  <!-- 2. Affiliations & Guilds Marquee -->
   <OrganizationsTicker />
 
-  <div class="h-px bg-gradient-to-r from-transparent via-himalayan-blue/10 to-transparent"></div>
+  <!-- 3. Himalayan Journey Preview -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <p class="editorial-eyebrow">30.0668° N, 79.0193° E — The Journey</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
+          From Mountain Hearths to Chicago’s Fine Tables
+        </h2>
+        <p class="text-base sm:text-lg text-muted-slate leading-relaxed">
+          Raised in the snow-lined valleys of Uttarakhand and trained within The Oberoi Group, Chef Surendra Rawat unites ancestral Garhwali ingredients with refined French patisserie discipline.
+        </p>
+        <blockquote class="pl-5 border-l-2 border-saffron-gold/60 font-serif text-xl sm:text-2xl italic text-glacial-slate leading-snug">
+          “Good food is made with love, not just with a bunch of spices.”
+        </blockquote>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+          >
+            Read the Full Story
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="/acf" class="text-sm font-semibold text-mountain-teal hover:text-glacial-slate underline underline-offset-4">
+            ACF Credentials &amp; Demos
+          </a>
+        </div>
+      </div>
 
-  <!-- 4. About Preview -->
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sky-50">
-    <div class="container mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
-      <div class="space-y-6 reveal">
-        <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">The Chef</span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-himalayan-blue">From Himalayas to Chicago</h2>
-        <p class="text-lg text-slate-700 leading-relaxed">An Indian born, U.S. based Executive Chef with mastery in traditional Himalayan cuisine and French patisserie. From rustic mountain dishes to intricate desserts, I craft personalized culinary experiences that honor heritage and innovation.</p>
-        <a href="/about" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors">
-          Read My Story
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-      <div class="flex justify-center">
-        <img src="/chef-surendra-in-black-uniform.jpg" alt="Chef Surendra Rawat" class="w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl shadow-2xl" loading="lazy" />
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Recipes Preview -->
-  {dishes.length > 0 && (
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-amber-50/30">
-    <div class="container mx-auto max-w-7xl">
-      <div class="text-center mb-12 space-y-4 reveal">
-        <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">From My Kitchen</span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-himalayan-blue">Signature Recipes</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
-        {dishes.slice(0, 4).map((dish: any) => (
-          <div class="glass-card rounded-xl overflow-hidden group cursor-pointer recipe-card" data-name={dish.name} data-description={dish.description || ''} data-category={dish.category || ''} data-prep={dish.prepTime || ''} data-cook={dish.cookTime || ''} data-servings={dish.servings || ''} data-tip={dish.chefTip || dish.chefNotes || ''} data-img={dish.image ? urlFor(dish.image).width(600).height(450).url() : ''}>
-            <div class="relative h-48 overflow-hidden img-zoom">
-              {dish.image && <img src={urlFor(dish.image).width(400).height(300).url()} alt={dish.name} class="w-full h-full object-cover" loading="lazy" />}
-              <span class="absolute top-3 right-3 px-2 py-0.5 bg-himalayan-blue text-white text-xs font-semibold rounded-full">{dish.category}</span>
-              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                <div class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                  <svg class="w-5 h-5 text-himalayan-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <h3 class="font-bold text-slate-800 mb-1 group-hover:text-himalayan-blue transition-colors">{dish.name}</h3>
-              <p class="text-sm text-slate-600 line-clamp-2">{dish.description}</p>
+      <div class="lg:col-span-6 flex justify-center lg:justify-end reveal reveal-delay-1">
+        <div class="relative w-full max-w-md">
+          <div class="rounded-[2rem] bg-glacial-frost p-3 border border-mountain-teal/15 shadow-sm">
+            <div class="aspect-square overflow-hidden rounded-[1.5rem] img-zoom">
+              <img
+                src="/chef-surendra-in-black-uniform.webp"
+                alt="Chef Surendra Rawat in chef coat"
+                width="900"
+                height="927"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
             </div>
           </div>
-        ))}
-      </div>
-      <div class="text-center mt-10">
-        <a href="/recipes" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors">
-          View All {dishes.length} Recipes
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 frost-panel rounded-2xl px-5 py-3.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron-deep">Culinary Philosophy</p>
+            <p class="font-serif text-lg font-semibold text-glacial-slate">Heritage · Precision · Warmth</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  )}
 
-  <!-- 6. Videos Preview -->
-  {videos.length > 0 && (
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="container mx-auto max-w-7xl">
-      <div class="text-center mb-12 space-y-4 reveal">
-        <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">Watch</span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-himalayan-blue">Featured Videos</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
-        {videos.map((v: any) => {
-          const id = getYouTubeId(v.youtubeUrl)
-          return (
-            <a href={v.youtubeUrl} target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-xl overflow-hidden shadow-lg card-hover">
-              <div class="relative aspect-video bg-gray-100">
-                {id && <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={v.title} class="w-full h-full object-cover" loading="lazy" />}
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="w-14 h-14 rounded-full bg-red-600/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  <!-- 4. Sanity-Powered Signature Creations -->
+  {safeDishes.length > 0 && (
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <p class="editorial-eyebrow">From The Himalayan Kitchen</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
+              Signature Creations
+            </h2>
+            <p class="text-sm sm:text-base text-muted-slate leading-relaxed">
+              Heirloom Garhwali mountain plates, royal North Indian classics, and refined patisserie — select any dish to view the complete recipe card.
+            </p>
+          </div>
+          <a
+            href="/recipes"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-snow-white text-glacial-slate border border-mountain-teal/20 text-sm font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0 self-start md:self-auto"
+          >
+            View All {safeDishes.length} Recipes
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {safeDishes.slice(0, 4).map((dish: any, i: number) => {
+            const thumb = dish.image ? sanityImageUrl(dish.image, 560, 420) : ''
+            const modalImg = dish.image ? sanityImageUrl(dish.image, 880, 560) : ''
+            const recipePayload = JSON.stringify({
+              name: dish.name,
+              description: dish.description || '',
+              category: dish.category || '',
+              course: dish.course || '',
+              prepTime: dish.prepTime || '',
+              cookTime: dish.cookTime || '',
+              servings: dish.servings || '',
+              difficulty: dish.difficulty || '',
+              ingredients: dish.ingredients || [],
+              steps: dish.steps || [],
+              chefTip: dish.chefTip || '',
+              chefNotes: dish.chefNotes || [],
+              recipePdfUrl: dish.recipePdfUrl || '',
+              img: modalImg,
+            })
+            return (
+              <article class={`reveal reveal-delay-${i + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
+                <button
+                  type="button"
+                  data-recipe-trigger
+                  data-recipe-json={recipePayload}
+                  class="group flex flex-col flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-mountain-teal"
+                >
+                  <div class="relative aspect-[4/3] w-full overflow-hidden bg-ice-mist img-zoom">
+                    {thumb && (
+                      <img
+                        src={thumb}
+                        alt={dish.name}
+                        width="560"
+                        height="420"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover"
+                      />
+                    )}
+                    {dish.category && (
+                      <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-glacial-slate">
+                        {dish.category}
+                      </span>
+                    )}
                   </div>
-                </div>
-              </div>
-              <div class="p-4">
-                <h3 class="text-sm font-medium text-slate-800 group-hover:text-himalayan-blue transition-colors line-clamp-2">{v.title}</h3>
-              </div>
-            </a>
-          )
-        })}
+                  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                      <h3 class="font-serif text-2xl font-semibold text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
+                        {dish.name}
+                      </h3>
+                      {dish.description && (
+                        <p class="text-sm text-muted-slate leading-relaxed line-clamp-2">{dish.description}</p>
+                      )}
+                    </div>
+                    <div class="pt-3 border-t border-mountain-teal/10 flex items-center justify-between text-xs font-semibold text-mountain-teal">
+                      <span>{dish.prepTime ? `Prep · ${dish.prepTime}` : 'Signature Recipe'}</span>
+                      <span class="group-hover:translate-x-0.5 transition-transform">Open Recipe →</span>
+                    </div>
+                  </div>
+                </button>
+              </article>
+            )
+          })}
+        </div>
       </div>
-      <div class="text-center mt-10">
-        <a href="/videos" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors">
-          Watch More
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <!-- 7. Press Preview -->
-  {press.length > 0 && (
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sky-50">
-    <div class="container mx-auto max-w-4xl">
-      <div class="text-center mb-12 space-y-4 reveal">
-        <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">In the News</span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-himalayan-blue">Press & Media</h2>
-      </div>
-      <div class="space-y-4 stagger-children">
-        {press.slice(0, 3).map((item: any) => (
-          <div class="glass-card rounded-xl p-6 card-hover">
-            <h3 class="font-serif text-lg font-bold text-himalayan-blue mb-2">{item.title}</h3>
-            <div class="flex items-center gap-3 text-sm text-slate-500">
-              {item.publication && <span class="font-medium">{item.publication}</span>}
-              {item.date && <span>{item.date}</span>}
-            </div>
+  <!-- 5. Featured Videos (Zero-Iframe YouTube Facade) -->
+  {videos.length > 0 && (
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <p class="editorial-eyebrow">Culinary Cinema &amp; Demos</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
+              Featured Videos
+            </h2>
           </div>
-        ))}
+          <a
+            href="/videos"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-frost text-glacial-slate border border-mountain-teal/15 text-sm font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0 self-start md:self-auto"
+          >
+            Browse All Videos →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {videos.map((v: any, i: number) => {
+            const id = getYouTubeId(v.youtubeUrl || '')
+            if (!id) return null
+            return (
+              <article class={`reveal reveal-delay-${i + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
+                <YouTubeFacade videoId={id} title={v.title} />
+                <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    {v.channel && (
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-saffron-deep">{v.channel}</p>
+                    )}
+                    <h3 class="font-serif text-xl font-semibold text-glacial-slate leading-snug line-clamp-2">
+                      {v.title}
+                    </h3>
+                  </div>
+                  {v.date && <p class="text-xs text-muted-slate pt-2">{v.date}</p>}
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
-      <div class="text-center mt-10">
-        <a href="/awards" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors">
-          View All Awards & Articles
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <!-- 8. Reviews Ticker -->
-  {reviews.length > 0 && (
-  <section class="py-16 md:py-20 px-4 overflow-hidden">
-    <div class="container mx-auto max-w-7xl">
-      <div class="text-center mb-10 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-himalayan-blue">What People Say</h2>
-      </div>
-      <div class="ticker-mask">
-        <div class="flex gap-6 animate-ticker">
-          {[...reviews, ...reviews].map((r: any, i: number) => (
-            <div class="shrink-0 w-80 glass-card rounded-xl p-6">
-              <div class="flex gap-0.5 mb-3" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
-                {Array.from({length: r.rating || 5}).map(() => <svg class="w-4 h-4 text-gold-accent fill-gold-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>)}
+  <!-- 6. Published Press & Media -->
+  {safePress.length > 0 && (
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal">
+          <p class="editorial-eyebrow">Editorial Coverage</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
+            Published Press &amp; Media
+          </h2>
+        </div>
+
+        <div class="divide-y divide-mountain-teal/12 rounded-3xl bg-snow-white border border-mountain-teal/12 px-6 sm:px-10 shadow-xs reveal">
+          {safePress.slice(0, 4).map((item: any) => (
+            <article class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]">
+                  {item.publication && <span class="text-saffron-deep">{item.publication}</span>}
+                  {item.publication && item.date && <span class="text-mountain-teal/40" aria-hidden="true">·</span>}
+                  {item.date && <span class="text-mountain-teal">{item.date}</span>}
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-glacial-slate leading-snug">
+                  {item.title}
+                </h3>
               </div>
-              <p class="text-sm text-slate-700 leading-relaxed mb-3 line-clamp-4">"{r.text}"</p>
-              <p class="text-sm font-semibold text-himalayan-blue">— {r.author}</p>
-            </div>
+              {item.link && (
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ice-mist text-glacial-slate text-xs font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors self-start sm:self-center"
+                >
+                  Read Feature
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <div class="text-center mt-9">
+          <a href="/awards" class="inline-flex items-center gap-2 text-sm font-semibold text-glacial-slate hover:text-mountain-teal underline underline-offset-4">
+            View All Awards, Certificates &amp; {safePress.length} Press Articles →
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 7. Guest Reviews Marquee -->
+  {safeReviews.length > 0 && (
+    <section aria-label="Guest reviews" class="py-20 sm:py-24 bg-snow-white overflow-hidden">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10 text-center space-y-3 reveal">
+        <p class="editorial-eyebrow">Acclaim From The Table</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
+          Words From Our Guests
+        </h2>
+      </div>
+
+      <div class="marquee-wrapper marquee-mask">
+        <div class="animate-marquee-slow gap-6 py-2">
+          {[...safeReviews, ...safeReviews].map((r: any, idx: number) => (
+            <figure
+              aria-hidden={idx >= safeReviews.length ? 'true' : undefined}
+              class="shrink-0 w-80 sm:w-96 rounded-2xl bg-glacial-frost border border-mountain-teal/12 p-6 sm:p-7 flex flex-col justify-between gap-5"
+            >
+              <div class="space-y-3.5">
+                <div class="flex gap-1" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
+                  {Array.from({ length: r.rating || 5 }).map(() => (
+                    <svg class="w-4 h-4 text-saffron-gold fill-saffron-gold" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote class="text-sm text-glacial-slate/90 leading-relaxed line-clamp-4">
+                  “{r.text}”
+                </blockquote>
+              </div>
+              <figcaption class="text-xs font-semibold uppercase tracking-[0.16em] text-mountain-teal">
+                — {r.author}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <!-- 9. FAQ -->
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sky-50/50">
-    <div class="container mx-auto max-w-3xl">
-      <div class="text-center mb-12 space-y-4 reveal">
-        <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">Got Questions?</span>
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-himalayan-blue">Frequently Asked Questions</h2>
+  <!-- 8. Book Showcase -->
+  <BookBanner />
+
+  <!-- 9. Accessible FAQ Accordion -->
+  <section aria-labelledby="home-faq-heading" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-t border-mountain-teal/10">
+    <div class="mx-auto max-w-3xl">
+      <div class="text-center mb-12 space-y-3 reveal">
+        <p class="editorial-eyebrow">Private Dining &amp; Events</p>
+        <h2 id="home-faq-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
+          Frequently Asked Questions
+        </h2>
       </div>
-      <div class="space-y-3">
-        {faqs.map(faq => (
-          <details class="glass-card rounded-xl overflow-hidden group">
-            <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4 font-medium text-himalayan-blue hover:text-gold-accent transition-colors">
-              {faq.q}
-              <svg class="w-5 h-5 shrink-0 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+
+      <div class="space-y-3 reveal">
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl bg-snow-white border border-mountain-teal/12 hover:border-mountain-teal/30 transition-colors">
+            <summary class="px-6 py-5 flex items-center justify-between gap-4 font-medium text-base text-glacial-slate">
+              <span>{faq.q}</span>
+              <span
+                class="w-8 h-8 rounded-full bg-ice-mist text-mountain-teal flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
             </summary>
-            <div class="px-6 pb-5 text-slate-700 leading-relaxed text-sm">{faq.a}</div>
+            <div class="px-6 pb-5 pt-0 text-sm sm:text-base text-muted-slate leading-relaxed border-t border-mountain-teal/8">
+              <p class="pt-4">{faq.a}</p>
+            </div>
           </details>
         ))}
       </div>
+
       <div class="text-center mt-10">
-        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 bg-himalayan-blue text-white font-semibold rounded-full hover:bg-mountain-teal transition-colors shadow-lg">
-          More Questions? Contact Me
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors shadow-sm"
+        >
+          Start a Private Inquiry
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 10. Social Banner -->
-  <div class="h-px bg-gradient-to-r from-transparent via-gold-accent/30 to-transparent"></div>
-  <SocialBanner />
+  <!-- 10. Social Channels -->
+  <SocialBanner settings={settings} />
 
-  <!-- 11. Book Ad Strip (bottom) -->
-  <BookAd variant="strip" poster="/images/book/poster-2.jpg" />
+  <!-- 11. Book Ad Strip -->
+  <BookAd variant="strip" poster="/images/book/poster-2.webp" />
 
   <Footer slot="footer" settings={settings} />
+  <RecipeModal />
 </Layout>
-
-<!-- Recipe Detail Modal -->
-<div id="recipe-modal" class="fixed inset-0 z-[99998] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" style="background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-  <div id="recipe-modal-inner" class="glass-card rounded-2xl overflow-hidden max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300">
-    <div class="relative">
-      <img id="modal-img" src="" alt="" class="w-full h-56 object-cover" />
-      <button id="recipe-modal-close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors" aria-label="Close">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-      <span id="modal-category" class="absolute bottom-3 left-3 px-3 py-1 bg-himalayan-blue text-white text-xs font-semibold rounded-full"></span>
-    </div>
-    <div class="p-6 space-y-4">
-      <h3 id="modal-name" class="font-serif text-2xl font-bold text-himalayan-blue"></h3>
-      <div id="modal-meta" class="flex flex-wrap gap-4 text-sm text-slate-600"></div>
-      <p id="modal-description" class="text-slate-700 leading-relaxed"></p>
-      <div id="modal-tip-wrap" class="hidden">
-        <div class="bg-gold-accent/10 border border-gold-accent/20 rounded-xl p-4">
-          <p class="text-xs font-bold text-gold-accent uppercase tracking-wider mb-1">Chef's Tip</p>
-          <p id="modal-tip" class="text-sm text-slate-700"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const modal = document.getElementById('recipe-modal')!
-  const modalInner = document.getElementById('recipe-modal-inner')!
-  const closeBtn = document.getElementById('recipe-modal-close')!
-
-  function openModal(card: HTMLElement) {
-    const name = card.dataset.name || ''
-    const desc = card.dataset.description || ''
-    const cat = card.dataset.category || ''
-    const prep = card.dataset.prep || ''
-    const cook = card.dataset.cook || ''
-    const servings = card.dataset.servings || ''
-    const tip = card.dataset.tip || ''
-    const img = card.dataset.img || ''
-
-    ;(document.getElementById('modal-name') as HTMLElement).textContent = name
-    ;(document.getElementById('modal-img') as HTMLImageElement).src = img
-    ;(document.getElementById('modal-img') as HTMLImageElement).alt = name
-    ;(document.getElementById('modal-category') as HTMLElement).textContent = cat
-    ;(document.getElementById('modal-description') as HTMLElement).textContent = desc
-
-    const meta: string[] = []
-    if (prep) meta.push(`⏱ Prep: ${prep}`)
-    if (cook) meta.push(`🔥 Cook: ${cook}`)
-    if (servings) meta.push(`🍽 Serves: ${servings}`)
-    ;(document.getElementById('modal-meta') as HTMLElement).innerHTML = meta.map(m => `<span class="flex items-center gap-1">${m}</span>`).join('')
-
-    const tipWrap = document.getElementById('modal-tip-wrap')!
-    const tipEl = document.getElementById('modal-tip')!
-    if (tip) {
-      tipEl.textContent = tip
-      tipWrap.classList.remove('hidden')
-    } else {
-      tipWrap.classList.add('hidden')
-    }
-
-    modal.classList.remove('pointer-events-none', 'opacity-0')
-    setTimeout(() => modalInner.classList.remove('scale-95'), 10)
-    document.body.style.overflow = 'hidden'
-  }
-
-  function closeModal() {
-    modal.classList.add('opacity-0')
-    modalInner.classList.add('scale-95')
-    setTimeout(() => modal.classList.add('pointer-events-none'), 300)
-    document.body.style.overflow = ''
-  }
-
-  document.querySelectorAll('.recipe-card').forEach(card => {
-    card.addEventListener('click', () => openModal(card as HTMLElement))
-  })
-
-  closeBtn.addEventListener('click', closeModal)
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal() })
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal() })
-</script>

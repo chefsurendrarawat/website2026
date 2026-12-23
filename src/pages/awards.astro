@@ -2,87 +2,188 @@
 import Layout from '@/layouts/Layout.astro'
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
-import { fetchSanity, urlFor } from '@/lib/sanity'
+import { fetchSanity, sanityImageUrl } from '@/lib/sanity'
 import { awardsQuery, pressQuery, siteSettingsQuery } from '@/lib/queries'
 
-const awards = await fetchSanity(awardsQuery) as any[]
-const press = await fetchSanity(pressQuery) as any[]
-const settings = await fetchSanity(siteSettingsQuery)
+const [awards, press, settings] = await Promise.all([
+  fetchSanity<any[]>(awardsQuery),
+  fetchSanity<any[]>(pressQuery),
+  fetchSanity<any>(siteSettingsQuery),
+])
+
+const safeAwards = awards || []
+const safePress = press || []
 ---
-<Layout title="Awards & Press | Chef Surendra Rawat - ACF Certified Chef Chicago" description="Awards, certifications, and media features for Chef Surendra Rawat. ACF Bronze Medal, Marquis Who's Who, ServSafe, and press publications." canonical="https://chefsurendrarawat.com/awards">
+<Layout
+  title="Awards, Certifications & Press | Chef Surendra Rawat"
+  description="Honors, official certificates, ACF Bronze Medal, Marquis Who's Who recognition, and published press features for Executive Chef Surendra Rawat."
+  canonical="https://chefsurendrarawat.com/awards"
+>
   <Header slot="header" />
 
-  <section class="py-20 md:py-28 px-4 bg-gradient-to-br from-sky-50 to-white text-center">
-    <div class="container mx-auto max-w-4xl space-y-4 reveal">
-      <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">Recognition</span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-himalayan-blue">Awards & Press</h1>
-      <p class="text-lg text-slate-700 max-w-2xl mx-auto">Recognized for culinary excellence, food safety standards, and commitment to authentic cuisine.</p>
+  <!-- Editorial Header -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-glacial-frost to-snow-white border-b border-mountain-teal/10">
+    <div class="mx-auto max-w-4xl text-center space-y-4">
+      <p class="editorial-eyebrow">Recognition &amp; Media Archive</p>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
+        Awards &amp; Press
+      </h1>
+      <p class="text-base sm:text-lg text-muted-slate max-w-2xl mx-auto leading-relaxed">
+        Honors for culinary leadership, food-safety mastery, and cultural ambassadorship — click any certificate to inspect closely.
+      </p>
     </div>
   </section>
 
-  <!-- Awards -->
-  {awards.length > 0 && (
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="container mx-auto max-w-7xl">
-      <div class="text-center mb-12 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-himalayan-blue">Awards & Certifications</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
-        {awards.map((award: any) => (
-          <div class="rounded-xl overflow-hidden glass-card card-hover group">
-            {award.image && (
-              <div class="relative h-48 overflow-hidden bg-gray-50 img-zoom">
-                <img src={urlFor(award.image).width(400).height(300).url()} alt={award.title} class="w-full h-full object-cover cursor-pointer" loading="lazy" data-lightbox />
-              </div>
-            )}
-            <div class="p-5 space-y-2">
-              <h3 class="font-serif text-base font-bold text-slate-800 leading-tight">{award.title}</h3>
-              <p class="text-xs font-semibold text-mountain-teal">{award.organization}</p>
-              {award.description && <p class="text-xs text-slate-600 line-clamp-2">{award.description}</p>}
-              {award.date && <p class="text-xs text-gold-accent font-medium">{award.date}</p>}
-            </div>
+  <!-- Awards & Certificates Grid -->
+  {safeAwards.length > 0 && (
+    <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div class="space-y-2">
+            <p class="editorial-eyebrow text-saffron-deep">Verified Honors</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate">
+              Awards &amp; Certificates ({safeAwards.length})
+            </h2>
           </div>
-        ))}
+          <p class="text-xs font-medium text-muted-slate">Click any certificate to zoom in full screen</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {safeAwards.map((award: any, i: number) => {
+            const thumb = award.image ? sanityImageUrl(award.image, 640, 480) : ''
+            const full = award.image ? sanityImageUrl(award.image, 1400) : ''
+            return (
+              <article class={`reveal reveal-delay-${(i % 3) + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
+                {thumb && (
+                  <button
+                    type="button"
+                    data-lightbox
+                    data-lightbox-src={full}
+                    data-lightbox-caption={award.title}
+                    aria-label={`Inspect certificate: ${award.title}`}
+                    class="group relative block aspect-[4/3] w-full overflow-hidden bg-glacial-frost img-zoom cursor-zoom-in text-left"
+                  >
+                    <img
+                      src={thumb}
+                      alt={award.title}
+                      width="640"
+                      height="480"
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="w-full h-full object-cover"
+                    />
+                    <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-[11px] font-semibold text-glacial-slate shadow-xs">
+                      <svg class="w-3.5 h-3.5 text-mountain-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                      </svg>
+                      Zoom
+                    </span>
+                  </button>
+                )}
+                <div class="p-5 sm:p-6 space-y-2 flex-1 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    {award.date && (
+                      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-saffron-deep">{award.date}</p>
+                    )}
+                    <h3 class="font-serif text-xl font-semibold text-glacial-slate leading-snug">
+                      {award.title}
+                    </h3>
+                    {award.organization && (
+                      <p class="text-xs font-semibold text-mountain-teal">{award.organization}</p>
+                    )}
+                  </div>
+                  {award.description && (
+                    <p class="text-xs sm:text-sm text-muted-slate leading-relaxed pt-2">{award.description}</p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <!-- Press -->
-  {press.length > 0 && (
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sky-50">
-    <div class="container mx-auto max-w-4xl">
-      <div class="text-center mb-12 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-himalayan-blue">Published Articles & Media</h2>
-        <p class="text-lg text-mountain-teal mt-4 max-w-2xl mx-auto">Featured in prestigious culinary publications, festivals, and media outlets.</p>
-      </div>
-      <div class="space-y-3">
-        {press.map((item: any) => (
-          <details class="border border-himalayan-blue/20 rounded-xl overflow-hidden bg-white group">
-            <summary class="cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-4">
-              <h3 class="font-serif text-lg font-bold text-himalayan-blue group-hover:text-gold-accent transition-colors leading-tight">{item.title}</h3>
-              <svg class="w-5 h-5 text-himalayan-blue shrink-0 mt-1 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="px-6 pb-5 border-t border-himalayan-blue/10 pt-4 space-y-3">
-              <div class="flex flex-wrap items-center gap-3 text-sm">
-                {item.publication && <span class="font-semibold text-himalayan-blue">{item.publication}</span>}
-                {item.date && <span class="text-mountain-teal">{item.date}</span>}
+  <!-- Published Press Accordion (No heading tags inside <summary>) -->
+  {safePress.length > 0 && (
+    <section aria-labelledby="press-heading" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
+      <div class="mx-auto max-w-4xl">
+        <div class="text-center mb-12 space-y-3 reveal">
+          <p class="editorial-eyebrow">In The Media</p>
+          <h2 id="press-heading" class="font-serif text-3xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
+            Published Articles &amp; Press
+          </h2>
+          <p class="text-sm sm:text-base text-muted-slate max-w-xl mx-auto">
+            Featured across culinary magazines, hospitality journals, and Chicagoland news outlets.
+          </p>
+        </div>
+
+        <div class="space-y-3 reveal">
+          {safePress.map((item: any) => (
+            <details class="group rounded-2xl bg-snow-white border border-mountain-teal/12 hover:border-mountain-teal/30 transition-colors">
+              <summary class="px-6 py-5 flex items-start justify-between gap-4">
+                <div class="space-y-1 text-left">
+                  <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-saffron-deep">
+                    {[item.publication, item.date].filter(Boolean).join(' · ')}
+                  </span>
+                  <span class="block font-serif text-xl sm:text-2xl font-semibold text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
+                    {item.title}
+                  </span>
+                </div>
+                <span
+                  class="w-8 h-8 mt-1 rounded-full bg-ice-mist text-mountain-teal flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180"
+                  aria-hidden="true"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="px-6 pb-6 pt-0 border-t border-mountain-teal/10 space-y-4">
+                {item.description && (
+                  <p class="pt-4 text-sm sm:text-base text-muted-slate leading-relaxed">{item.description}</p>
+                )}
+                {item.link && (
+                  <div class="pt-1">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ice-mist text-glacial-slate text-xs font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors"
+                    >
+                      Read Full Publication
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  </div>
+                )}
               </div>
-              {item.description && <p class="text-slate-700 leading-relaxed">{item.description}</p>}
-              {item.link && <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors text-sm">Read Article <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>}
-            </div>
-          </details>
-        ))}
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <section class="py-16 px-4 text-center">
-    <div class="container mx-auto max-w-3xl space-y-6 reveal">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-himalayan-blue">Interested in Featuring Chef Surendra?</h2>
-      <p class="text-slate-700">For media inquiries, interviews, or collaboration opportunities.</p>
-      <a href="/contact" class="inline-flex px-8 py-4 bg-himalayan-blue text-white font-semibold rounded-full hover:bg-mountain-teal transition-colors shadow-lg">Get in Touch</a>
+  <!-- Media Inquiry CTA -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-snow-white text-center">
+    <div class="mx-auto max-w-3xl space-y-5 reveal">
+      <p class="editorial-eyebrow">Press &amp; Interviews</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate">
+        Feature Chef Surendra Rawat
+      </h2>
+      <p class="text-sm sm:text-base text-muted-slate">
+        For editorial interviews, podcast appearances, culinary judging, or press kit requests.
+      </p>
+      <div class="pt-2">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+        >
+          Contact Media Desk →
+        </a>
+      </div>
     </div>
   </section>
 

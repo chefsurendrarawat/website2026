@@ -4,122 +4,246 @@ import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
 import { fetchSanity } from '@/lib/sanity'
 import { siteSettingsQuery } from '@/lib/queries'
-const settings = await fetchSanity(siteSettingsQuery)
+
+const settings = await fetchSanity<any>(siteSettingsQuery)
 
 const buyLinks = [
-  { name: "Amazon Kindle (US)", url: "https://www.amazon.com/dp/B0H7QYVMPX", icon: "🇺🇸", color: "from-[#FF9900] to-[#E47911]" },
-  { name: "Amazon Kindle (India)", url: "https://www.amazon.in/dp/B0H7QYVMPX", icon: "🇮🇳", color: "from-[#FF9900] to-[#E47911]" },
-  { name: "StoryMonk (Print)", url: "https://storymonk.co/store/product/the-mountain-kitchen/", icon: "📖", color: "from-himalayan-blue to-mountain-teal" },
+  { name: 'Amazon Kindle (US)', region: 'United States · Digital', url: 'https://www.amazon.com/dp/B0H7QYVMPX', primary: true },
+  { name: 'Amazon Kindle (India)', region: 'India · Digital', url: 'https://www.amazon.in/dp/B0H7QYVMPX', primary: false },
+  { name: 'StoryMonk (Print Edition)', region: 'Worldwide · Paperback', url: 'https://storymonk.co/store/product/the-mountain-kitchen/', primary: false },
 ]
 
 const posters = [
-  "/images/book/poster-1.jpg",
-  "/images/book/poster-2.jpg",
-  "/images/book/poster-3.jpg",
-  "/images/book/poster-4.jpg",
+  { src: '/images/book/poster-1.webp', alt: 'The Mountain Kitchen — Official Cover Poster' },
+  { src: '/images/book/poster-2.webp', alt: 'The Mountain Kitchen — Author Showcase Poster' },
+  { src: '/images/book/poster-3.webp', alt: 'The Mountain Kitchen — Himalayan Heritage Poster' },
+  { src: '/images/book/poster-4.webp', alt: 'The Mountain Kitchen — Edition Release Poster' },
 ]
+
+const bookJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: 'The Mountain Kitchen',
+  author: { '@type': 'Person', name: 'Chef Surendra Singh Rawat' },
+  description: 'A Journey from a Himalayan Village to an American Kitchen',
+  publisher: { '@type': 'Organization', name: 'StoryMonk International' },
+  isbn: 'B0H7QYVMPX',
+  url: 'https://chefsurendrarawat.com/book',
+  image: 'https://chefsurendrarawat.com/images/book/poster-1.webp',
+  offers: [
+    { '@type': 'Offer', url: 'https://www.amazon.com/dp/B0H7QYVMPX', availability: 'https://schema.org/InStock', priceCurrency: 'USD' },
+    { '@type': 'Offer', url: 'https://www.amazon.in/dp/B0H7QYVMPX', availability: 'https://schema.org/InStock', priceCurrency: 'INR' },
+    { '@type': 'Offer', url: 'https://storymonk.co/store/product/the-mountain-kitchen/', availability: 'https://schema.org/InStock' },
+  ],
+}
 ---
-<Layout title="The Mountain Kitchen | Book by Chef Surendra Rawat — Buy Now" description="Buy The Mountain Kitchen by Chef Surendra Singh Rawat. A journey from a Himalayan village to an American kitchen. Available on Amazon Kindle and StoryMonk." canonical="https://chefsurendrarawat.com/book" type="book">
+<Layout
+  title="The Mountain Kitchen | Debut Book by Chef Surendra Rawat"
+  description="Order The Mountain Kitchen by Chef Surendra Singh Rawat — a culinary memoir and collection of 50+ authentic Himalayan recipes. Available on Amazon Kindle and StoryMonk Print."
+  canonical="https://chefsurendrarawat.com/book"
+  type="book"
+>
   <Header slot="header" />
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Book","name":"The Mountain Kitchen","author":{"@type":"Person","name":"Chef Surendra Singh Rawat"},"description":"A Journey from a Himalayan Village to an American Kitchen","publisher":{"@type":"Organization","name":"StoryMonk International"},"isbn":"B0H7QYVMPX","url":"https://chefsurendrarawat.com/book","image":"https://chefsurendrarawat.com/images/book/poster-1.jpg","offers":[{"@type":"Offer","url":"https://www.amazon.com/dp/B0H7QYVMPX","availability":"https://schema.org/InStock","priceCurrency":"USD"},{"@type":"Offer","url":"https://www.amazon.in/dp/B0H7QYVMPX","availability":"https://schema.org/InStock","priceCurrency":"INR"},{"@type":"Offer","url":"https://storymonk.co/store/product/the-mountain-kitchen/","availability":"https://schema.org/InStock"}]})} />
+    <script type="application/ld+json" set:html={JSON.stringify(bookJsonLd)} />
   </Fragment>
 
-  <!-- Hero with poster background -->
-  <section class="relative min-h-[70vh] flex items-center overflow-hidden">
-    <img src="/the-mountain-kitchen-banner.webp" alt="The Mountain Kitchen Book" class="absolute inset-0 w-full h-full object-cover" loading="eager" />
-    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
-    <div class="liquid-blob w-[400px] h-[400px] bg-gold-accent/20 -top-20 -right-20" style="animation-delay:0s;"></div>
-    <div class="relative container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-      <div class="max-w-2xl space-y-6 animate-fade-in-up">
-        <span class="glass-pill text-gold-accent text-sm font-bold">Now Available</span>
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">The Mountain Kitchen</h1>
-        <p class="text-xl md:text-2xl text-white/90 font-light italic">A Journey from a Himalayan Village to an American Kitchen</p>
-        <p class="text-base text-white/70">by Chef Surendra Singh Rawat</p>
-        <div class="flex flex-wrap gap-4 pt-4">
-          {buyLinks.map(link => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer" class={`inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${link.color} text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all`}>
-              <span>{link.icon}</span>
+  <!-- Luminous Light Editorial Book Hero -->
+  <section class="relative overflow-hidden bg-snow-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-mountain-teal/10">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <img
+        src="/the-mountain-kitchen-banner.webp"
+        alt=""
+        width="1536"
+        height="1024"
+        loading="eager"
+        class="w-full h-full object-cover opacity-[0.12]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-snow-white/85 via-snow-white/80 to-snow-white"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-saffron-tint border border-saffron-gold/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold" aria-hidden="true"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-saffron-deep">Now Available Worldwide</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.04]">
+          The Mountain Kitchen
+        </h1>
+        <p class="font-serif text-xl sm:text-2xl italic text-mountain-teal leading-snug">
+          A Journey from a Himalayan Village to an American Kitchen
+        </p>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted-slate">
+          By Chef Surendra Singh Rawat · Published by StoryMonk International
+        </p>
+
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+          {buyLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-colors',
+                link.primary
+                  ? 'bg-glacial-slate text-snow-white hover:bg-mountain-teal shadow-sm'
+                  : 'bg-snow-white text-glacial-slate border border-mountain-teal/25 hover:bg-ice-mist',
+              ]}
+            >
               {link.name}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
             </a>
           ))}
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Book Posters Gallery -->
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#1a0a00] to-slate-900">
-    <div class="container mx-auto max-w-6xl">
-      <div class="text-center mb-12 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-gold-accent">Book Gallery</h2>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-        {posters.map((p, i) => (
-          <div class="group relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-gold-accent/20 cursor-pointer" data-lightbox-trigger>
-            <img src={p} alt={`The Mountain Kitchen - Poster ${i+1}`} class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" data-lightbox />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          </div>
-        ))}
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <button
+          type="button"
+          data-lightbox
+          data-lightbox-src="/images/book/poster-1.webp"
+          data-lightbox-caption="The Mountain Kitchen by Chef Surendra Singh Rawat"
+          class="w-full max-w-[360px] rounded-[2rem] bg-snow-white p-3 border border-saffron-gold/30 shadow-[0_24px_60px_-24px_rgba(20,58,89,0.22)] img-zoom cursor-zoom-in"
+        >
+          <img
+            src="/images/book/poster-1.webp"
+            alt="The Mountain Kitchen Book Cover"
+            width="700"
+            height="876"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full aspect-[4/5] object-cover rounded-[1.5rem]"
+          />
+        </button>
       </div>
     </div>
   </section>
 
   <!-- About the Book -->
-  <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="container mx-auto max-w-5xl">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6 reveal">
-          <span class="text-sm font-bold text-mountain-teal uppercase tracking-wider">About the Book</span>
-          <h2 class="font-serif text-3xl md:text-4xl font-bold text-himalayan-blue">A Story of Heritage & Flavor</h2>
-          <p class="text-lg text-slate-700 leading-relaxed">From the remote mountain villages of Uttarakhand to the bustling kitchens of Chicago — this is the inspiring story of how one chef carried the flavors, traditions, and soul of the Himalayas across continents.</p>
-          <p class="text-slate-700 leading-relaxed">Featuring authentic Himalayan recipes, personal stories of resilience, cultural heritage insights, and the professional journey from The Oberoi Group to executive chef at India Palace Restaurant.</p>
-          <div class="grid grid-cols-2 gap-4 pt-4">
-            <div class="glass-card rounded-xl p-4 text-center">
-              <p class="text-2xl font-bold text-himalayan-blue">50+</p>
-              <p class="text-xs text-slate-600">Authentic Recipes</p>
-            </div>
-            <div class="glass-card rounded-xl p-4 text-center">
-              <p class="text-2xl font-bold text-himalayan-blue">16+</p>
-              <p class="text-xs text-slate-600">Years of Stories</p>
-            </div>
+  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 reveal">
+        <p class="editorial-eyebrow">Inside The Pages</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
+          A Story of Heritage, Grit &amp; Mountain Flavor
+        </h2>
+        <p class="text-base sm:text-lg text-muted-slate leading-relaxed">
+          From the high-altitude villages of Uttarakhand to the bustling kitchens of Chicagoland — Chef Surendra shares how memory, discipline, and ancestral Himalayan ingredients shaped a career spanning continents.
+        </p>
+        <p class="text-base text-muted-slate leading-relaxed">
+          Inside you will discover heirloom Garhwali recipes, practical guidance on tempering whole mountain spices, and candid stories from his years at The Oberoi Group through becoming Executive Chef at India Palace Restaurant.
+        </p>
+
+        <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
+          <div class="rounded-2xl bg-glacial-frost border border-mountain-teal/12 p-5">
+            <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mountain-teal">Heirloom Dishes</dt>
+            <dd class="font-serif text-3xl font-semibold text-glacial-slate mt-1">50+</dd>
           </div>
-        </div>
-        <div class="relative">
-          <div class="liquid-blob w-[300px] h-[300px] bg-gold-accent/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-          <img src="/images/book/poster-2.jpg" alt="The Mountain Kitchen Book Cover" class="relative w-full max-w-sm mx-auto rounded-2xl shadow-2xl ring-2 ring-gold-accent/20 cursor-pointer" loading="lazy" data-lightbox />
-        </div>
+          <div class="rounded-2xl bg-glacial-frost border border-mountain-teal/12 p-5">
+            <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mountain-teal">Years of Craft</dt>
+            <dd class="font-serif text-3xl font-semibold text-glacial-slate mt-1">16+</dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-saffron-tint border border-saffron-gold/25 p-5">
+            <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] text-saffron-deep">Editions</dt>
+            <dd class="font-serif text-3xl font-semibold text-glacial-slate mt-1">Kindle &amp; Print</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center reveal reveal-delay-1">
+        <button
+          type="button"
+          data-lightbox
+          data-lightbox-src="/images/book/poster-2.webp"
+          data-lightbox-caption="The Mountain Kitchen — Feature Edition"
+          class="w-full max-w-sm rounded-3xl bg-glacial-frost p-3 border border-mountain-teal/15 shadow-sm img-zoom cursor-zoom-in"
+        >
+          <img
+            src="/images/book/poster-2.webp"
+            alt="The Mountain Kitchen feature poster"
+            width="700"
+            height="876"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/5] object-cover rounded-2xl"
+          />
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Press -->
-  <section class="py-16 px-4 bg-sky-50">
-    <div class="container mx-auto max-w-3xl text-center space-y-6 reveal">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-himalayan-blue">In the Press</h2>
-      <blockquote class="glass-card rounded-2xl p-8 text-lg text-slate-700 italic leading-relaxed">
-        "Chef Surendra Singh Rawat reveals debut book on Himalayan cuisine — bringing authentic mountain flavors and personal stories to readers worldwide."
-      </blockquote>
-      <a href="https://www.bwhotelier.com/article/chef-surendra-singh-rawat-reveals-debut-book-on-himalayan-cuisine-615589" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-himalayan-blue font-semibold hover:text-gold-accent transition-colors">
-        Read on BW Hotelier
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      </a>
+  <!-- Light Glacial Book Gallery (Zero Dark Surfaces) -->
+  <section class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
+    <div class="mx-auto max-w-6xl">
+      <div class="text-center mb-12 space-y-2.5 reveal">
+        <p class="editorial-eyebrow">Release Editions</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate">Book Gallery</h2>
+        <p class="text-sm text-muted-slate">Select any poster to view full-screen.</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        {posters.map((p, i) => (
+          <button
+            type="button"
+            data-lightbox
+            data-lightbox-src={p.src}
+            data-lightbox-caption={p.alt}
+            class={`reveal reveal-delay-${i + 1} glacial-card rounded-2xl p-2 img-zoom cursor-zoom-in`}
+          >
+            <img
+              src={p.src}
+              alt={p.alt}
+              width="700"
+              height="876"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/5] object-cover rounded-xl"
+            />
+          </button>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Buy CTA -->
-  <section class="py-16 md:py-24 px-4 bg-gradient-to-br from-[#1a0a00] via-[#2d1810] to-[#1a0a00] text-center relative overflow-hidden">
-    <div class="liquid-blob w-[500px] h-[500px] bg-gold-accent/10 top-0 right-0" style="animation-delay:2s;"></div>
-    <div class="container mx-auto max-w-3xl relative z-10 space-y-8">
-      <h2 class="font-serif text-3xl md:text-4xl font-bold text-gold-accent">Get Your Copy Today</h2>
-      <p class="text-lg text-white/70">Available in Kindle and print editions worldwide.</p>
-      <div class="flex flex-wrap gap-4 justify-center">
-        {buyLinks.map(link => (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" class={`inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r ${link.color} text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all`}>
-            <span class="text-lg">{link.icon}</span>
-            {link.name}
+  <!-- Press Quote & Order Strip -->
+  <section class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
+    <div class="mx-auto max-w-4xl space-y-12">
+      <figure class="rounded-3xl bg-glacial-frost border border-mountain-teal/12 p-8 sm:p-12 text-center space-y-5 reveal">
+        <p class="editorial-eyebrow text-saffron-deep">Press Acclaim</p>
+        <blockquote class="font-serif text-2xl sm:text-3xl italic text-glacial-slate leading-snug">
+          “Chef Surendra Singh Rawat reveals debut book on Himalayan cuisine — bringing authentic mountain flavors and personal stories to readers worldwide.”
+        </blockquote>
+        <figcaption>
+          <a
+            href="https://www.bwhotelier.com/article/chef-surendra-singh-rawat-reveals-debut-book-on-himalayan-cuisine-615589"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-mountain-teal hover:text-glacial-slate underline underline-offset-4"
+          >
+            Read the Full Feature on BW Hotelier →
           </a>
-        ))}
+        </figcaption>
+      </figure>
+
+      <div class="rounded-3xl bg-gradient-to-br from-ice-mist via-snow-white to-saffron-tint/60 border border-saffron-gold/25 p-8 sm:p-12 text-center space-y-6 reveal">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glacial-slate">Order Your Copy Today</h2>
+        <p class="text-sm sm:text-base text-muted-slate">Available in Kindle digital and printed editions worldwide.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto">
+          {buyLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glacial-card rounded-2xl p-4 text-center space-y-1 hover:border-saffron-gold/50"
+            >
+              <p class="text-sm font-semibold text-glacial-slate">{link.name}</p>
+              <p class="text-xs text-mountain-teal">{link.region}</p>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
