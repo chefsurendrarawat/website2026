@@ -13,15 +13,6 @@ const [timeline, settings] = await Promise.all([
 
 const safeTimeline = timeline || []
 
-const iconPaths: Record<string, string> = {
-  MapPin: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
-  GraduationCap: 'M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
-  Briefcase: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-  Globe: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-  Award: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
-  Compass: 'M12 21a9 9 0 100-18 9 9 0 000 18z M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z',
-}
-
 const principles = [
   {
     num: '01',
@@ -31,175 +22,156 @@ const principles = [
   {
     num: '02',
     title: 'Personalized Himalayan Artistry',
-    description: 'I believe in bespoke hospitality. Whether comforting a guest who misses home or guiding someone’s first taste of Garhwali cuisine, every plate is tailored to the table.',
+    description: 'Whether comforting a guest who misses home or guiding someone’s first taste of Garhwali cuisine, every plate is composed specifically for the table.',
   },
   {
     num: '03',
-    title: 'French Patisserie Precision',
+    title: 'French Patisserie Discipline',
     description: 'Trained in classical French dessert techniques, I pair mountain warmth with exacting pastry craft — from molten lava cakes to delicate chilled cheesecakes.',
   },
 ]
 
 const mosaicPhotos = [
-  { src: '/images/design-mode/Photoroom_20251011_234529.webp', alt: 'Chef Surendra Rawat plating in the kitchen', w: 900, h: 900, ratio: 'aspect-square' },
+  { src: '/images/design-mode/Photoroom_20251011_234529.webp', alt: 'Chef Surendra Rawat plating in the kitchen', w: 900, h: 900, ratio: 'aspect-[4/5]' },
   { src: '/beautifully-plated-indian-cuisine.webp', alt: 'Fine-dining plated Indian and Himalayan cuisine', w: 900, h: 900, ratio: 'aspect-[4/3]' },
   { src: '/traditional-spices-and-ingredients.webp', alt: 'Whole Himalayan and Indian spices', w: 900, h: 900, ratio: 'aspect-[4/3]' },
-  { src: '/himalayan-mountain-landscape.webp', alt: 'Snow-capped Himalayan peaks of Uttarakhand', w: 1024, h: 1024, ratio: 'aspect-square' },
+  { src: '/himalayan-mountain-landscape.webp', alt: 'Snow-capped Himalayan peaks of Uttarakhand', w: 1024, h: 1024, ratio: 'aspect-[4/5]' },
 ]
 ---
 <Layout
   title="About Chef Surendra Rawat | Journey from Uttarakhand to Wheaton, IL"
-  description="Discover Chef Surendra Rawat’s culinary journey from the Himalayan villages of Uttarakhand and The Oberoi Group to Executive Chef at India Palace Restaurant in Wheaton, Illinois."
+  description="Discover Chef Surendra Rawat’s culinary journey from the Himalayan valleys of Uttarakhand and The Oberoi Group to Executive Chef at India Palace Restaurant in Wheaton, Illinois."
   canonical="https://chefsurendrarawat.com/about"
+  preloadHero="/chef-surendra-white-uniform.webp"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Story', url: '/about' },
+  ]}
 >
   <Header slot="header" />
 
-  <!-- Editorial Story Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-glacial-frost via-snow-white to-snow-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+  <!-- Sculptural Story Hero -->
+  <section class="relative overflow-hidden silk-canvas pt-10 pb-20 sm:pt-16 sm:pb-28 px-5 sm:px-8 lg:px-10">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <p class="editorial-eyebrow">30.0668° N, 79.0193° E — Uttarakhand &nbsp;→&nbsp; 41.8661° N, 88.1070° W — Wheaton, IL</p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
-          From the Himalayas <span class="italic font-medium text-mountain-teal">to Chicago</span>
+        <p class="editorial-eyebrow text-saffron-deep hero-enter">The Story · Uttarakhand to Chicagoland</p>
+        <h1 class="display-hero hero-enter hero-enter-delay-1">
+          From the Himalayas <span class="italic font-normal text-mountain-teal block">to Chicago</span>
         </h1>
-        <p class="text-base sm:text-lg text-muted-slate leading-relaxed max-w-2xl">
-          An Indian-born, U.S.-based Executive Chef whose culinary voice unites rustic Uttarakhand heritage, Oberoi five-star discipline, and French patisserie craft.
+        <p class="text-base sm:text-lg lg:text-xl text-muted-slate leading-relaxed max-w-2xl hero-enter hero-enter-delay-2">
+          An Indian-born, U.S.-based Executive Chef whose culinary voice unites rustic Garhwali heritage, Oberoi five-star hospitality, and French patisserie precision.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-5 pt-2 hero-enter hero-enter-delay-3">
           <a
             href={settings?.cvPdfUrl || '/chef-surendra-rawat-cv.pdf'}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
+            data-magnetic
+            class="btn-editorial"
           >
             View Curriculum Vitae (PDF)
+            <span aria-hidden="true">↗</span>
           </a>
-          <a
-            href="/recipes"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-snow-white text-glacial-slate border border-mountain-teal/20 text-sm font-semibold hover:bg-ice-mist transition-colors"
-          >
-            Explore Signature Dishes
+          <a href="/recipes" class="link-sweep text-sm font-semibold text-glacial-slate">
+            Explore Signature Dishes →
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="w-full max-w-[380px] rounded-[2rem] bg-snow-white p-3 border border-mountain-teal/15 shadow-[0_24px_60px_-24px_rgba(20,58,89,0.2)]">
-          <div class="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-glacial-frost">
-            <img
-              src="/chef-surendra-white-uniform.webp"
-              alt="Chef Surendra Rawat in executive white chef jacket"
-              width="1000"
-              height="1333"
-              loading="eager"
-              fetchpriority="high"
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
+        <div class="photo-canvas w-full max-w-[390px] aspect-[4/5] rounded-t-[11rem] rounded-b-[2rem] shadow-[0_32px_70px_-28px_rgba(20,58,89,0.26)]">
+          <img
+            src="/chef-surendra-white-uniform.webp"
+            alt="Chef Surendra Rawat in executive white chef coat"
+            width="1000"
+            height="1333"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-top"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Culinary Journey Timeline -->
+  <!-- Sticky Split-Scroll Journey Timeline (Unboxed Editorial) -->
   {safeTimeline.length > 0 && (
-    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white border-t border-mountain-teal/10">
-      <div class="mx-auto max-w-6xl">
-        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal">
+    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+      <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4 reveal">
           <p class="editorial-eyebrow">Milestones &amp; Mentorship</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
-            The Culinary Path
+          <h2 class="display-section">
+            The Culinary <span class="italic font-normal text-mountain-teal">Path</span>
           </h2>
           <p class="text-sm sm:text-base text-muted-slate leading-relaxed">
-            Sixteen years of dedication across mountain towns, luxury hotels, and international stages.
+            Sixteen years across mountain towns, luxury Oberoi kitchens, and international culinary stages.
           </p>
         </div>
 
-        <div class="relative">
-          <!-- Vertical Hairline Spine -->
-          <div
-            class="hidden md:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-mountain-teal/35 via-saffron-gold/45 to-mountain-teal/20"
-            aria-hidden="true"
-          ></div>
-
-          <ol class="space-y-8 md:space-y-12">
-            {safeTimeline.map((item: any, i: number) => {
-              const pathD = iconPaths[item.icon] || iconPaths.Compass
-              const isLeft = i % 2 === 0
-              return (
-                <li class={`relative md:flex items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} reveal`}>
-                  <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 w-11 h-11 rounded-full bg-snow-white border-2 border-mountain-teal/30 items-center justify-center shadow-xs">
-                    <svg class="w-5 h-5 text-glacial-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={pathD} />
-                    </svg>
-                  </div>
-
-                  <div class={`md:w-1/2 ${isLeft ? 'md:pr-14' : 'md:pl-14'}`}>
-                    <div class="glacial-card rounded-2xl p-6 sm:p-8 space-y-3">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="px-3 py-1 rounded-full bg-saffron-tint border border-saffron-gold/25 text-xs font-bold uppercase tracking-[0.16em] text-saffron-deep">
-                          {item.year}
-                        </span>
-                        {item.location && (
-                          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-mountain-teal">
-                            {item.location}
-                          </span>
-                        )}
-                      </div>
-                      <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-glacial-slate leading-snug">
-                        {item.title}
-                      </h3>
-                      {item.description && (
-                        <p class="text-sm sm:text-base text-muted-slate leading-relaxed">{item.description}</p>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
+        <ol class="lg:col-span-8 border-t border-mountain-teal/15">
+          {safeTimeline.map((item: any, i: number) => (
+            <li class="editorial-row reveal py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-baseline">
+              <div class="sm:col-span-4 space-y-1">
+                <p class="font-serif text-3xl sm:text-4xl font-medium text-saffron-deep leading-none">{item.year}</p>
+                {item.location && (
+                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-mountain-teal pt-1">
+                    {item.location}
+                  </p>
+                )}
+              </div>
+              <div class="sm:col-span-8 space-y-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-mountain-teal/60">
+                  Chapter 0{i + 1}
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate leading-snug">
+                  {item.title}
+                </h3>
+                {item.description && (
+                  <p class="text-sm sm:text-base text-muted-slate leading-relaxed">{item.description}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )}
 
-  <!-- Philosophy of Flavors -->
-  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
-    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-6 space-y-6 reveal">
-        <p class="editorial-eyebrow">Culinary Ethos</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
-          Philosophy of Flavors
-        </h2>
-        <p class="text-base text-muted-slate leading-relaxed">
-          When someone shares a meal from my kitchen, I want them to feel deeply cared for. If it is their first encounter with Indian or Himalayan cuisine, I hope it awakens curiosity; if they are missing home, I hope it restores comfort.
-        </p>
+  <!-- Philosophy of Flavors + Unboxed Photo Essay -->
+  <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 glacial-wash overflow-hidden">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+      <div class="lg:col-span-6 space-y-8 reveal">
+        <div class="space-y-4">
+          <p class="editorial-eyebrow">Culinary Ethos</p>
+          <h2 class="display-section">Philosophy of Flavors</h2>
+          <p class="text-base sm:text-lg text-muted-slate leading-relaxed">
+            When someone shares a meal from my kitchen, I want them to feel deeply cared for — awakened by curiosity if it is their first taste of Himalayan food, or restored with warmth if they are missing home.
+          </p>
+        </div>
 
-        <div class="space-y-4 pt-2">
+        <div class="border-t border-mountain-teal/15">
           {principles.map((p) => (
-            <div class="rounded-2xl bg-snow-white border border-mountain-teal/12 p-5 sm:p-6 flex items-start gap-4">
-              <span class="font-serif text-2xl font-semibold text-saffron-gold shrink-0 leading-none pt-0.5">
-                {p.num}
-              </span>
-              <div class="space-y-1">
-                <h3 class="font-serif text-xl font-semibold text-glacial-slate">{p.title}</h3>
-                <p class="text-sm text-muted-slate leading-relaxed">{p.description}</p>
+            <div class="py-6 border-b border-mountain-teal/15 flex items-baseline gap-5">
+              <span class="font-serif text-2xl italic text-saffron-deep shrink-0">{p.num}</span>
+              <div class="space-y-1.5">
+                <h3 class="font-serif text-2xl font-medium text-glacial-slate">{p.title}</h3>
+                <p class="text-sm sm:text-base text-muted-slate leading-relaxed">{p.description}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <!-- 4-Photo Editorial Mosaic (Click-to-Zoom Lightbox) -->
-      <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal reveal-delay-1">
-        <div class="space-y-4">
-          {mosaicPhotos.slice(0, 2).map((photo) => (
+      <!-- Staggered Editorial Photo Essay -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-5 sm:gap-6">
+        <div class="space-y-5 sm:space-y-6">
+          {mosaicPhotos.slice(0, 2).map((photo, idx) => (
             <button
               type="button"
               data-lightbox
               data-lightbox-src={photo.src}
               data-lightbox-caption={photo.alt}
-              class={`block w-full rounded-2xl overflow-hidden border border-mountain-teal/15 bg-snow-white p-1.5 shadow-xs img-zoom cursor-zoom-in ${photo.ratio}`}
+              class={`reveal-curtain reveal-delay-${idx + 1} photo-canvas block w-full rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.22)] cursor-zoom-in ${photo.ratio}`}
             >
               <img
                 src={photo.src}
@@ -208,19 +180,19 @@ const mosaicPhotos = [
                 height={photo.h}
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover rounded-xl"
+                class="scroll-photo-drift w-full h-full object-cover"
               />
             </button>
           ))}
         </div>
-        <div class="space-y-4 pt-6 sm:pt-10">
-          {mosaicPhotos.slice(2, 4).map((photo) => (
+        <div class="space-y-5 sm:space-y-6 pt-10 sm:pt-14">
+          {mosaicPhotos.slice(2, 4).map((photo, idx) => (
             <button
               type="button"
               data-lightbox
               data-lightbox-src={photo.src}
               data-lightbox-caption={photo.alt}
-              class={`block w-full rounded-2xl overflow-hidden border border-mountain-teal/15 bg-snow-white p-1.5 shadow-xs img-zoom cursor-zoom-in ${photo.ratio}`}
+              class={`reveal-curtain reveal-delay-${idx + 2} photo-canvas block w-full rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.22)] cursor-zoom-in ${photo.ratio}`}
             >
               <img
                 src={photo.src}
@@ -229,7 +201,7 @@ const mosaicPhotos = [
                 height={photo.h}
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover rounded-xl"
+                class="scroll-photo-drift w-full h-full object-cover"
               />
             </button>
           ))}
@@ -238,35 +210,7 @@ const mosaicPhotos = [
     </div>
   </section>
 
-  <!-- Book Ad Strip -->
   <BookAd variant="strip" poster="/images/book/poster-4.webp" />
-
-  <!-- Luminous Light Editorial CTA -->
-  <section class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
-    <div class="mx-auto max-w-4xl rounded-3xl bg-gradient-to-br from-glacial-frost via-ice-mist to-snow-white border border-mountain-teal/15 p-8 sm:p-14 text-center space-y-6 reveal">
-      <p class="editorial-eyebrow">Private Dining · Catering · Collaborations</p>
-      <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
-        Bring the Flavors of the Himalayas to Your Table
-      </h2>
-      <p class="text-base text-muted-slate max-w-xl mx-auto leading-relaxed">
-        From intimate chef’s tasting dinners in Wheaton to bespoke multi-course celebrations across Illinois.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
-        <a
-          href="/contact"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
-        >
-          Inquire Now
-        </a>
-        <a
-          href="/awards"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-snow-white text-glacial-slate border border-mountain-teal/20 text-sm font-semibold hover:bg-ice-mist transition-colors"
-        >
-          View Awards &amp; Press
-        </a>
-      </div>
-    </div>
-  </section>
 
   <Footer slot="footer" settings={settings} />
 </Layout>

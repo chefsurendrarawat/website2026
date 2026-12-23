@@ -4,18 +4,18 @@ interface Props {
 }
 
 const {
-  subtitle = 'Bridging the ancestral flavors of Uttarakhand and the discipline of French patisserie into personalized fine dining across Chicagoland.',
+  subtitle = 'Uniting the ancestral mountain kitchens of Uttarakhand with the precision of French patisserie — crafting deeply personal fine dining across Chicagoland.',
 } = Astro.props
 
-const stats = [
-  { value: '16+ Years', label: 'Culinary Craftsmanship' },
-  { value: 'ACF 2026', label: 'Bronze Medalist' },
-  { value: 'The Oberoi', label: 'Hospitality Pedigree' },
-  { value: 'Author', label: 'The Mountain Kitchen' },
+const metrics = [
+  { figure: '16+', label: 'Years of Mastery' },
+  { figure: 'ACF 2026', label: 'Bronze Medalist' },
+  { figure: 'The Oberoi', label: 'Five-Star Pedigree' },
+  { figure: '50+ Recipes', label: 'The Mountain Kitchen' },
 ]
 ---
-<section id="hero" class="relative overflow-hidden bg-snow-white pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-  <!-- Subtle Atmospheric Himalayan Mountain Backdrop (Light Snow Fade) -->
+<section id="hero" class="relative min-h-[calc(100svh-6rem)] flex flex-col justify-between overflow-hidden silk-canvas pt-4 pb-12 sm:pt-8 sm:pb-16">
+  <!-- Atmospheric Scroll-Parallax Himalayan Horizon (Light Snow Wash) -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
       src="/himalayan-mountain-landscape.webp"
@@ -24,109 +24,97 @@ const stats = [
       height="1024"
       loading="eager"
       decoding="async"
-      class="w-full h-full object-cover object-center opacity-[0.14] scale-105"
+      class="hero-parallax-bg w-full h-full object-cover object-center opacity-[0.15]"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-snow-white/80 via-snow-white/65 to-snow-white"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-snow-white/95 via-snow-white/75 to-glacial-frost/55"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-snow-white/70 via-snow-white/55 to-snow-white"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-snow-white/90 via-snow-white/60 to-transparent"></div>
   </div>
 
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <!-- 12-Column Editorial Split -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Editorial Narrative (7 cols) -->
+  <!-- Main Unboxed Editorial Composition -->
+  <div class="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 my-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Left: Monumental Typography (7 cols) -->
       <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-        <!-- Coordinate Eyebrow -->
-        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-full bg-snow-white/90 border border-mountain-teal/15 shadow-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold shrink-0" aria-hidden="true"></span>
-          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-mountain-teal">
-            30.0668° N, 79.0193° E — Uttarakhand &nbsp;→&nbsp; 41.8661° N, 88.1070° W — Wheaton, IL
-          </span>
-        </div>
+        <p class="editorial-eyebrow text-saffron-deep hero-enter">
+          Executive Chef · India Palace, Wheaton · Himalayan Cuisine
+        </p>
 
-        <!-- Display Headline -->
-        <div class="space-y-3">
-          <p class="editorial-eyebrow text-saffron-deep">Executive Chef · Himalayan Culinary Artist</p>
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.03]">
-            Chef Surendra
-            <span class="block italic font-medium text-mountain-teal">Rawat</span>
-          </h1>
-        </div>
+        <h1 class="display-hero hero-enter hero-enter-delay-1">
+          Chef Surendra
+          <span class="block italic font-normal text-mountain-teal mt-1">Rawat</span>
+        </h1>
 
-        <!-- Editorial Intro -->
-        <p class="text-base sm:text-lg lg:text-[1.125rem] text-muted-slate leading-relaxed max-w-2xl mx-auto lg:mx-0">
+        <p class="text-base sm:text-lg lg:text-xl text-muted-slate leading-relaxed max-w-xl mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
           {subtitle}
         </p>
 
-        <!-- Primary CTAs -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
-          <a
-            href="/recipes"
-            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors shadow-sm"
-          >
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 hero-enter hero-enter-delay-3">
+          <a href="/recipes" data-magnetic class="btn-editorial">
             Explore Signature Dishes
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a
-            href="/contact"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-snow-white/90 text-glacial-slate border border-mountain-teal/25 text-sm font-semibold hover:bg-ice-mist hover:border-mountain-teal/45 transition-colors"
-          >
-            Inquire for Private Dining
+          <a href="/contact" data-magnetic class="btn-ghost">
+            Private Dining Inquiry
           </a>
         </div>
       </div>
 
-      <!-- Right Framed 4:5 Portrait (5 cols) -->
+      <!-- Right: Sculpted Arched Full-Bleed Portrait (5 cols — Zero Boxed Card) -->
       <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="relative w-full max-w-[400px] sm:max-w-[430px]">
-          <!-- Architectural Light Offset Backdrop Frame -->
+        <div class="relative w-full max-w-[370px] sm:max-w-[410px]">
+          <!-- Soft Glacial Ambient Aura -->
           <div
-            class="hidden sm:block absolute -top-4 -right-4 w-full h-full rounded-[2rem] border border-mountain-teal/20 bg-ice-mist/50"
+            class="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-ice-mist via-saffron-tint/60 to-transparent blur-2xl opacity-90"
             aria-hidden="true"
           ></div>
 
-          <!-- Framed 4:5 Portrait -->
-          <div class="relative rounded-[2rem] bg-snow-white p-2.5 sm:p-3 border border-mountain-teal/15 shadow-[0_24px_60px_-24px_rgba(20,58,89,0.22)]">
-            <div class="aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-glacial-frost">
-              <img
-                src="/chef-surendra-rawat-hero.webp"
-                alt="Chef Surendra Rawat, Executive Chef at India Palace Restaurant in Wheaton, Illinois"
-                width="1000"
-                height="1145"
-                loading="eager"
-                fetchpriority="high"
-                class="w-full h-full object-cover object-top"
-              />
-            </div>
+          <!-- Arched Sculptural Portrait -->
+          <div class="relative photo-canvas aspect-[4/5] rounded-t-[11rem] rounded-b-[2rem] shadow-[0_32px_70px_-28px_rgba(20,58,89,0.28)]">
+            <img
+              src="/chef-surendra-rawat-hero.webp"
+              alt="Chef Surendra Rawat, Executive Chef at India Palace Restaurant in Wheaton, Illinois"
+              width="1000"
+              height="1145"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
 
-            <!-- Floating Frosted Credential Card -->
-            <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 sm:right-6 frost-panel rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-saffron-tint border border-saffron-gold/30 flex items-center justify-center shrink-0">
-                <img src="/images/acf-logo.webp" alt="" width="28" height="25" loading="eager" class="w-6 h-auto object-contain" />
-              </div>
-              <div class="min-w-0">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-saffron-deep">Executive Chef</p>
-                <p class="font-serif text-base sm:text-lg font-semibold text-glacial-slate leading-snug truncate">
-                  India Palace · Wheaton, IL
-                </p>
-              </div>
+          <!-- Whisper-Light Floating Frosted Credential Ribbon -->
+          <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-6 sm:-left-10 frost-glass rounded-full pl-3 pr-5 py-2.5 inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-saffron-tint flex items-center justify-center shrink-0">
+              <img src="/images/acf-logo.webp" alt="" width="24" height="21" loading="eager" class="w-5 h-auto object-contain" />
+            </span>
+            <div class="text-left leading-tight">
+              <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-saffron-deep">Executive Chef</p>
+              <p class="font-serif text-base font-semibold text-glacial-slate">India Palace · Wheaton</p>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Key Credentials Strip -->
-    <div class="mt-14 lg:mt-20 pt-8 border-t border-mountain-teal/12">
-      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-        {stats.map((stat) => (
+  <!-- Open Hairline Editorial Ledger + Scroll Cue -->
+  <div class="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 mt-14 lg:mt-20">
+    <div class="hairline mb-7" aria-hidden="true"></div>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 flex-1">
+        {metrics.map((m) => (
           <div class="space-y-1">
-            <dt class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mountain-teal">{stat.label}</dt>
-            <dd class="font-serif text-2xl sm:text-3xl font-semibold text-glacial-slate">{stat.value}</dd>
+            <dd class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate tracking-[-0.01em]">{m.figure}</dd>
+            <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-mountain-teal">{m.label}</dt>
           </div>
         ))}
       </dl>
+
+      <div class="hidden lg:flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-mountain-teal/80" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="w-px h-8 bg-mountain-teal/40 scroll-cue-line block"></span>
+      </div>
     </div>
   </div>
 </section>

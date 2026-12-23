@@ -4,7 +4,6 @@ import Header from '@/components/Header.astro'
 import Hero from '@/components/Hero.astro'
 import OrganizationsTicker from '@/components/OrganizationsTicker.astro'
 import BookBanner from '@/components/BookBanner.astro'
-import BookAd from '@/components/BookAd.astro'
 import SocialBanner from '@/components/SocialBanner.astro'
 import Footer from '@/components/Footer.astro'
 import YouTubeFacade from '@/components/YouTubeFacade.astro'
@@ -58,104 +57,117 @@ const faqs = [
     a: 'Yes — private tasting sessions are available for weddings, galas, and milestone celebrations of 50 or more guests.',
   },
 ]
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
 ---
 <Layout
   title="Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL"
-  description="Executive Chef at India Palace Restaurant in Wheaton, IL. ACF Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen — bringing Himalayan heritage and French patisserie to Chicagoland."
+  description="Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen — uniting Himalayan heritage and French patisserie."
   canonical="https://chefsurendrarawat.com/"
+  preloadHero="/chef-surendra-rawat-hero.webp"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  </Fragment>
+
   <Header slot="header" />
 
-  <!-- 1. Editorial 12-Column Split Hero -->
+  <!-- Act I: Full-Bleed Sculptural Himalayan Hero -->
   <Hero subtitle={settings?.heroSubtitle} />
 
-  <!-- 2. Affiliations & Guilds Marquee -->
+  <!-- Act II: Borderless Guilds & Institutions Marquee -->
   <OrganizationsTicker />
 
-  <!-- 3. Himalayan Journey Preview -->
-  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white">
-    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-6 space-y-6 reveal">
-        <p class="editorial-eyebrow">30.0668° N, 79.0193° E — The Journey</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
-          From Mountain Hearths to Chicago’s Fine Tables
-        </h2>
-        <p class="text-base sm:text-lg text-muted-slate leading-relaxed">
-          Raised in the snow-lined valleys of Uttarakhand and trained within The Oberoi Group, Chef Surendra Rawat unites ancestral Garhwali ingredients with refined French patisserie discipline.
-        </p>
-        <blockquote class="pl-5 border-l-2 border-saffron-gold/60 font-serif text-xl sm:text-2xl italic text-glacial-slate leading-snug">
-          “Good food is made with love, not just with a bunch of spices.”
-        </blockquote>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a
-            href="/about"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
-          >
-            Read the Full Story
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-          <a href="/acf" class="text-sm font-semibold text-mountain-teal hover:text-glacial-slate underline underline-offset-4">
-            ACF Credentials &amp; Demos
-          </a>
+  <!-- Act III: Unboxed Editorial Story Spread (Scroll-Parallax Photography) -->
+  <section class="py-24 sm:py-36 px-5 sm:px-8 lg:px-10 glacial-wash overflow-hidden">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+      <div class="lg:col-span-5 order-2 lg:order-1 relative reveal-curtain">
+        <div class="photo-canvas aspect-[4/5] rounded-3xl shadow-[0_32px_70px_-28px_rgba(20,58,89,0.22)]">
+          <img
+            src="/chef-surendra-in-black-uniform.webp"
+            alt="Chef Surendra Rawat in executive coat"
+            width="900"
+            height="927"
+            loading="lazy"
+            decoding="async"
+            class="scroll-photo-drift w-full h-full object-cover"
+          />
+        </div>
+        <div class="hidden sm:block absolute -bottom-8 -right-8 w-44 aspect-square photo-canvas rounded-2xl shadow-xl border-4 border-snow-white">
+          <img
+            src="/traditional-spices-and-ingredients.webp"
+            alt="Whole Himalayan spices and botanicals"
+            width="900"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
         </div>
       </div>
 
-      <div class="lg:col-span-6 flex justify-center lg:justify-end reveal reveal-delay-1">
-        <div class="relative w-full max-w-md">
-          <div class="rounded-[2rem] bg-glacial-frost p-3 border border-mountain-teal/15 shadow-sm">
-            <div class="aspect-square overflow-hidden rounded-[1.5rem] img-zoom">
-              <img
-                src="/chef-surendra-in-black-uniform.webp"
-                alt="Chef Surendra Rawat in chef coat"
-                width="900"
-                height="927"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 frost-panel rounded-2xl px-5 py-3.5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron-deep">Culinary Philosophy</p>
-            <p class="font-serif text-lg font-semibold text-glacial-slate">Heritage · Precision · Warmth</p>
-          </div>
+      <div class="lg:col-span-7 order-1 lg:order-2 space-y-7 lg:pl-6 reveal">
+        <p class="editorial-eyebrow">The Culinary Philosophy</p>
+        <h2 class="display-section">
+          From Mountain Hearths to <span class="italic font-normal text-mountain-teal">Fine Tables</span>
+        </h2>
+        <p class="text-base sm:text-lg text-muted-slate leading-relaxed max-w-2xl">
+          Born in the snow-lined valleys of Uttarakhand and honed within the five-star kitchens of The Oberoi Group, Chef Surendra Rawat carries ancestral Garhwali ingredients into modern American fine dining — tempered with the delicacy of classical French patisserie.
+        </p>
+        <blockquote class="py-2 pl-6 border-l border-saffron-gold font-serif text-2xl sm:text-3xl italic text-glacial-slate leading-snug max-w-xl">
+          “Good food is made with love, not just with a bunch of spices.”
+        </blockquote>
+        <div class="flex flex-wrap items-center gap-6 pt-2">
+          <a href="/about" data-magnetic class="btn-editorial">
+            Read the Full Story
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/acf" class="link-sweep text-sm font-semibold text-glacial-slate">
+            ACF Credentials &amp; Demos
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Sanity-Powered Signature Creations -->
+  <!-- Scroll-Driven Editorial Statement Ribbon -->
+  <div class="py-8 sm:py-12 overflow-hidden bg-snow-white select-none" aria-hidden="true">
+    <p class="scroll-ribbon-left font-serif text-4xl sm:text-6xl lg:text-7xl font-normal italic text-glacial-slate/[0.11] whitespace-nowrap tracking-[-0.02em]">
+      Garhwali Heritage &nbsp;·&nbsp; French Patisserie &nbsp;·&nbsp; Himalayan Warmth &nbsp;·&nbsp; Executive Craft &nbsp;·&nbsp; Garhwali Heritage &nbsp;·&nbsp; French Patisserie
+    </p>
+  </div>
+
+  <!-- Act IV: Asymmetric Unboxed Signature Creations Gallery -->
   {safeDishes.length > 0 && (
-    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
-      <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+    <section class="py-20 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+      <div class="mx-auto max-w-7xl space-y-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <p class="editorial-eyebrow">From The Himalayan Kitchen</p>
-            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
-              Signature Creations
+            <p class="editorial-eyebrow">Curated Tasting Menu</p>
+            <h2 class="display-section">
+              Signature <span class="italic font-normal text-mountain-teal">Creations</span>
             </h2>
-            <p class="text-sm sm:text-base text-muted-slate leading-relaxed">
-              Heirloom Garhwali mountain plates, royal North Indian classics, and refined patisserie — select any dish to view the complete recipe card.
-            </p>
           </div>
-          <a
-            href="/recipes"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-snow-white text-glacial-slate border border-mountain-teal/20 text-sm font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0 self-start md:self-auto"
-          >
-            View All {safeDishes.length} Recipes
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+          <a href="/recipes" class="link-sweep text-sm font-semibold text-glacial-slate self-start md:self-auto">
+            Explore All {safeDishes.length} Recipes <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Asymmetric Editorial Photo Grid (Zero Boxed Borders) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {safeDishes.slice(0, 4).map((dish: any, i: number) => {
-            const thumb = dish.image ? sanityImageUrl(dish.image, 560, 420) : ''
-            const modalImg = dish.image ? sanityImageUrl(dish.image, 880, 560) : ''
-            const recipePayload = JSON.stringify({
+            const isLead = i === 0
+            const thumb = dish.image ? sanityImageUrl(dish.image, isLead ? 900 : 680, isLead ? 1050 : 520) : ''
+            const modalImg = dish.image ? sanityImageUrl(dish.image, 960, 620) : ''
+            const payload = JSON.stringify({
               name: dish.name,
               description: dish.description || '',
               category: dish.category || '',
@@ -171,44 +183,53 @@ const faqs = [
               recipePdfUrl: dish.recipePdfUrl || '',
               img: modalImg,
             })
+
+            const spanClass = isLead
+              ? 'lg:col-span-6 lg:row-span-2'
+              : i === 1
+                ? 'lg:col-span-6'
+                : 'lg:col-span-3'
+
             return (
-              <article class={`reveal reveal-delay-${i + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
+              <article class={`${spanClass} reveal-curtain reveal-delay-${(i % 3) + 1}`}>
                 <button
                   type="button"
                   data-recipe-trigger
-                  data-recipe-json={recipePayload}
-                  class="group flex flex-col flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-mountain-teal"
+                  data-recipe-json={payload}
+                  class="group block w-full h-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-mountain-teal"
                 >
-                  <div class="relative aspect-[4/3] w-full overflow-hidden bg-ice-mist img-zoom">
+                  <div
+                    class:list={[
+                      'photo-canvas w-full rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.2)]',
+                      isLead ? 'aspect-[4/5] lg:aspect-auto lg:h-full min-h-[380px]' : i === 1 ? 'aspect-[16/10]' : 'aspect-[4/5]',
+                    ]}
+                  >
                     {thumb && (
                       <img
                         src={thumb}
                         alt={dish.name}
-                        width="560"
-                        height="420"
+                        width={isLead ? '900' : '680'}
+                        height={isLead ? '1050' : '520'}
                         loading="lazy"
                         decoding="async"
                         class="w-full h-full object-cover"
                       />
                     )}
-                    {dish.category && (
-                      <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-glacial-slate">
-                        {dish.category}
+                    <!-- Floating Snow-Frosted Caption Pill -->
+                    <div class="absolute inset-x-3.5 bottom-3.5 frost-glass rounded-2xl px-4 py-3.5 flex items-end justify-between gap-3 transition-transform duration-500 group-hover:-translate-y-1">
+                      <div class="min-w-0">
+                        {dish.category && (
+                          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-saffron-deep">
+                            {dish.category}
+                          </p>
+                        )}
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-glacial-slate leading-tight truncate">
+                          {dish.name}
+                        </h3>
+                      </div>
+                      <span class="shrink-0 w-9 h-9 rounded-full bg-glacial-slate text-snow-white flex items-center justify-center text-xs group-hover:bg-mountain-teal transition-colors" aria-hidden="true">
+                        →
                       </span>
-                    )}
-                  </div>
-                  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                      <h3 class="font-serif text-2xl font-semibold text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
-                        {dish.name}
-                      </h3>
-                      {dish.description && (
-                        <p class="text-sm text-muted-slate leading-relaxed line-clamp-2">{dish.description}</p>
-                      )}
-                    </div>
-                    <div class="pt-3 border-t border-mountain-teal/10 flex items-center justify-between text-xs font-semibold text-mountain-teal">
-                      <span>{dish.prepTime ? `Prep · ${dish.prepTime}` : 'Signature Recipe'}</span>
-                      <span class="group-hover:translate-x-0.5 transition-transform">Open Recipe →</span>
                     </div>
                   </div>
                 </button>
@@ -220,42 +241,37 @@ const faqs = [
     </section>
   )}
 
-  <!-- 5. Featured Videos (Zero-Iframe YouTube Facade) -->
+  <!-- Act V: Editorial Cinema Reel (Zero-Iframe YouTube Facade) -->
   {videos.length > 0 && (
-    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-snow-white">
-      <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 glacial-wash">
+      <div class="mx-auto max-w-7xl space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <p class="editorial-eyebrow">Culinary Cinema &amp; Demos</p>
-            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
-              Featured Videos
+            <p class="editorial-eyebrow">In Motion</p>
+            <h2 class="display-section">
+              Kitchen <span class="italic font-normal text-mountain-teal">Films &amp; Demos</span>
             </h2>
           </div>
-          <a
-            href="/videos"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-frost text-glacial-slate border border-mountain-teal/15 text-sm font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0 self-start md:self-auto"
-          >
-            Browse All Videos →
+          <a href="/videos" class="link-sweep text-sm font-semibold text-glacial-slate self-start md:self-auto">
+            Browse Complete Video Library <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {videos.map((v: any, i: number) => {
             const id = getYouTubeId(v.youtubeUrl || '')
             if (!id) return null
+            const isLead = i === 0
             return (
-              <article class={`reveal reveal-delay-${i + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
-                <YouTubeFacade videoId={id} title={v.title} />
-                <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
-                  <div class="space-y-1.5">
-                    {v.channel && (
-                      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-saffron-deep">{v.channel}</p>
-                    )}
-                    <h3 class="font-serif text-xl font-semibold text-glacial-slate leading-snug line-clamp-2">
-                      {v.title}
-                    </h3>
-                  </div>
-                  {v.date && <p class="text-xs text-muted-slate pt-2">{v.date}</p>}
+              <article class={`${isLead ? 'lg:col-span-7' : 'lg:col-span-5'} reveal-curtain reveal-delay-${i + 1} space-y-4`}>
+                <YouTubeFacade videoId={id} title={v.title} class="rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.22)]" />
+                <div class="space-y-1 px-1">
+                  {v.channel && (
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron-deep">{v.channel}</p>
+                  )}
+                  <h3 class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate leading-snug">
+                    {v.title}
+                  </h3>
                 </div>
               </article>
             )
@@ -265,86 +281,77 @@ const faqs = [
     </section>
   )}
 
-  <!-- 6. Published Press & Media -->
+  <!-- Act VI: Unboxed Magazine Press Index -->
   {safePress.length > 0 && (
-    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-y border-mountain-teal/10">
-      <div class="mx-auto max-w-5xl">
-        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal">
-          <p class="editorial-eyebrow">Editorial Coverage</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
-            Published Press &amp; Media
-          </h2>
+    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+      <div class="mx-auto max-w-6xl space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <div class="space-y-3">
+            <p class="editorial-eyebrow">Press &amp; Acclaim</p>
+            <h2 class="display-section">In the Publications</h2>
+          </div>
+          <a href="/awards" class="link-sweep text-sm font-semibold text-glacial-slate self-start md:self-auto">
+            All Awards &amp; {safePress.length} Articles <span aria-hidden="true">→</span>
+          </a>
         </div>
 
-        <div class="divide-y divide-mountain-teal/12 rounded-3xl bg-snow-white border border-mountain-teal/12 px-6 sm:px-10 shadow-xs reveal">
-          {safePress.slice(0, 4).map((item: any) => (
-            <article class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-1.5 max-w-2xl">
-                <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]">
-                  {item.publication && <span class="text-saffron-deep">{item.publication}</span>}
-                  {item.publication && item.date && <span class="text-mountain-teal/40" aria-hidden="true">·</span>}
-                  {item.date && <span class="text-mountain-teal">{item.date}</span>}
-                </div>
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-glacial-slate leading-snug">
+        <div class="border-t border-mountain-teal/15 reveal reveal-delay-1">
+          {safePress.slice(0, 5).map((item: any, idx: number) => (
+            <article class="editorial-row group py-6 sm:py-7 px-2 sm:px-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center">
+              <div class="md:col-span-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]">
+                <span class="text-mountain-teal/60">0{idx + 1}</span>
+                <span class="text-saffron-deep">{item.publication || 'Press'}</span>
+              </div>
+              <div class="md:col-span-7">
+                <h3 class="font-serif text-2xl sm:text-[1.75rem] font-medium text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
                   {item.title}
                 </h3>
               </div>
-              {item.link && (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ice-mist text-glacial-slate text-xs font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors self-start sm:self-center"
-                >
-                  Read Feature
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              )}
+              <div class="md:col-span-2 flex items-center md:justify-end gap-4">
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-sweep text-xs font-semibold uppercase tracking-[0.16em] text-glacial-slate"
+                  >
+                    Read ↗
+                  </a>
+                ) : (
+                  <span class="text-xs text-muted-slate">{item.date}</span>
+                )}
+              </div>
             </article>
           ))}
-        </div>
-
-        <div class="text-center mt-9">
-          <a href="/awards" class="inline-flex items-center gap-2 text-sm font-semibold text-glacial-slate hover:text-mountain-teal underline underline-offset-4">
-            View All Awards, Certificates &amp; {safePress.length} Press Articles →
-          </a>
         </div>
       </div>
     </section>
   )}
 
-  <!-- 7. Guest Reviews Marquee -->
+  <!-- Act VII: Open Typographic Guest Acclaim Ribbon -->
   {safeReviews.length > 0 && (
-    <section aria-label="Guest reviews" class="py-20 sm:py-24 bg-snow-white overflow-hidden">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10 text-center space-y-3 reveal">
-        <p class="editorial-eyebrow">Acclaim From The Table</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
-          Words From Our Guests
-        </h2>
+    <section aria-label="Guest reviews" class="py-20 sm:py-28 bg-glacial-frost/60 overflow-hidden">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 mb-12 text-center space-y-2 reveal">
+        <p class="editorial-eyebrow">From The Dining Room</p>
+        <h2 class="display-section">Guest Reflections</h2>
       </div>
 
       <div class="marquee-wrapper marquee-mask">
-        <div class="animate-marquee-slow gap-6 py-2">
+        <div class="animate-marquee-slow items-start gap-12 sm:gap-16 py-4">
           {[...safeReviews, ...safeReviews].map((r: any, idx: number) => (
             <figure
               aria-hidden={idx >= safeReviews.length ? 'true' : undefined}
-              class="shrink-0 w-80 sm:w-96 rounded-2xl bg-glacial-frost border border-mountain-teal/12 p-6 sm:p-7 flex flex-col justify-between gap-5"
+              class="shrink-0 w-80 sm:w-[26rem] space-y-4 px-2 border-l border-mountain-teal/20 pl-6"
             >
-              <div class="space-y-3.5">
-                <div class="flex gap-1" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
-                  {Array.from({ length: r.rating || 5 }).map(() => (
-                    <svg class="w-4 h-4 text-saffron-gold fill-saffron-gold" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ))}
-                </div>
-                <blockquote class="text-sm text-glacial-slate/90 leading-relaxed line-clamp-4">
-                  “{r.text}”
-                </blockquote>
+              <div class="flex gap-1" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
+                {Array.from({ length: r.rating || 5 }).map(() => (
+                  <span class="text-saffron-gold text-sm" aria-hidden="true">★</span>
+                ))}
               </div>
-              <figcaption class="text-xs font-semibold uppercase tracking-[0.16em] text-mountain-teal">
+              <blockquote class="font-serif text-xl sm:text-2xl italic text-glacial-slate leading-snug line-clamp-4">
+                “{r.text}”
+              </blockquote>
+              <figcaption class="text-xs font-semibold uppercase tracking-[0.18em] text-mountain-teal">
                 — {r.author}
               </figcaption>
             </figure>
@@ -354,59 +361,40 @@ const faqs = [
     </section>
   )}
 
-  <!-- 8. Book Showcase -->
+  <!-- Act VIII: The Mountain Kitchen 3D Book Spread -->
   <BookBanner />
 
-  <!-- 9. Accessible FAQ Accordion -->
-  <section aria-labelledby="home-faq-heading" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-t border-mountain-teal/10">
-    <div class="mx-auto max-w-3xl">
-      <div class="text-center mb-12 space-y-3 reveal">
+  <!-- Act IX: Minimalist Hairline FAQ Accordion -->
+  <section aria-labelledby="home-faq-heading" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+    <div class="mx-auto max-w-4xl space-y-12">
+      <div class="text-center space-y-3 reveal">
         <p class="editorial-eyebrow">Private Dining &amp; Events</p>
-        <h2 id="home-faq-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em]">
-          Frequently Asked Questions
-        </h2>
+        <h2 id="home-faq-heading" class="display-section">Questions &amp; Guidance</h2>
       </div>
 
-      <div class="space-y-3 reveal">
+      <div class="border-t border-mountain-teal/15 reveal reveal-delay-1">
         {faqs.map((faq) => (
-          <details class="group rounded-2xl bg-snow-white border border-mountain-teal/12 hover:border-mountain-teal/30 transition-colors">
-            <summary class="px-6 py-5 flex items-center justify-between gap-4 font-medium text-base text-glacial-slate">
+          <details class="group border-b border-mountain-teal/15">
+            <summary class="py-6 flex items-center justify-between gap-6 font-serif text-2xl sm:text-[1.65rem] font-medium text-glacial-slate hover:text-mountain-teal transition-colors">
               <span>{faq.q}</span>
               <span
-                class="w-8 h-8 rounded-full bg-ice-mist text-mountain-teal flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180"
+                class="text-2xl font-light text-mountain-teal shrink-0 transition-transform duration-300 group-open:rotate-45"
                 aria-hidden="true"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
+                +
               </span>
             </summary>
-            <div class="px-6 pb-5 pt-0 text-sm sm:text-base text-muted-slate leading-relaxed border-t border-mountain-teal/8">
-              <p class="pt-4">{faq.a}</p>
+            <div class="pb-6 pr-8 text-sm sm:text-base text-muted-slate leading-relaxed">
+              <p>{faq.a}</p>
             </div>
           </details>
         ))}
       </div>
-
-      <div class="text-center mt-10">
-        <a
-          href="/contact"
-          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors shadow-sm"
-        >
-          Start a Private Inquiry
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- 10. Social Channels -->
+  <!-- Act X: Editorial Social Directory -->
   <SocialBanner settings={settings} />
-
-  <!-- 11. Book Ad Strip -->
-  <BookAd variant="strip" poster="/images/book/poster-2.webp" />
 
   <Footer slot="footer" settings={settings} />
   <RecipeModal />

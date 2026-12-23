@@ -13,7 +13,6 @@ const [dishes, settings] = await Promise.all([
 
 const safeDishes = dishes || []
 const rawCategories = Array.from(new Set(safeDishes.map((d: any) => d.category).filter(Boolean))) as string[]
-
 const categoryLabel = (cat: string) => (cat === 'Dessert' ? 'Patisserie & Desserts' : cat)
 
 const recipeListJsonLd = {
@@ -45,38 +44,47 @@ const recipeListJsonLd = {
   title="Signature Himalayan Recipes | Chef Surendra Rawat"
   description="Explore Chef Surendra Rawat’s curated collection of authentic Uttarakhand Himalayan dishes, North Indian classics, and French-inspired patisserie recipes."
   canonical="https://chefsurendrarawat.com/recipes"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Recipes', url: '/recipes' },
+  ]}
 >
-  <Header slot="header" />
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(recipeListJsonLd)} />
   </Fragment>
 
-  <!-- Editorial Header -->
-  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-glacial-frost to-snow-white border-b border-mountain-teal/10">
-    <div class="mx-auto max-w-4xl text-center space-y-4">
-      <p class="editorial-eyebrow">From Uttarakhand To Your Kitchen</p>
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
-        Signature Creations
-      </h1>
-      <p class="text-base sm:text-lg text-muted-slate max-w-2xl mx-auto leading-relaxed">
-        Select any creation to open the full ingredient ledger, method, and Chef Surendra’s kitchen notes — or filter by culinary tradition.
-      </p>
+  <Header slot="header" />
 
-      <!-- Category Filter Pills -->
+  <!-- Editorial Header + Fluid Filter Bar -->
+  <section class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-5 sm:px-8 lg:px-10 silk-canvas">
+    <div class="mx-auto max-w-7xl space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <p class="editorial-eyebrow text-saffron-deep hero-enter">From Uttarakhand To Your Kitchen</p>
+          <h1 class="display-hero hero-enter hero-enter-delay-1">
+            Signature <span class="italic font-normal text-mountain-teal">Creations</span>
+          </h1>
+        </div>
+        <p class="lg:col-span-4 text-base text-muted-slate leading-relaxed hero-enter hero-enter-delay-2">
+          Select any plate to open the full ingredient ledger, preparation method, and Chef Surendra’s kitchen notes.
+        </p>
+      </div>
+
+      <!-- Hairline Category Filter Strip -->
       {rawCategories.length > 0 && (
         <div
           id="recipe-filters"
           role="group"
           aria-label="Filter recipes by category"
-          class="flex flex-wrap items-center justify-center gap-2.5 pt-4"
+          class="flex flex-wrap items-center gap-2 sm:gap-3 pt-6 border-t border-mountain-teal/15"
         >
           <button
             type="button"
             data-filter="all"
             aria-pressed="true"
-            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-glacial-slate text-snow-white border border-glacial-slate"
+            class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-glacial-slate text-snow-white"
           >
-            All Creations ({safeDishes.length})
+            All Creations · {safeDishes.length}
           </button>
           {rawCategories.map((cat) => {
             const count = safeDishes.filter((d: any) => d.category === cat).length
@@ -85,9 +93,9 @@ const recipeListJsonLd = {
                 type="button"
                 data-filter={cat}
                 aria-pressed="false"
-                class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-snow-white text-glacial-slate border border-mountain-teal/20 hover:bg-ice-mist"
+                class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer text-glacial-slate hover:bg-ice-mist"
               >
-                {categoryLabel(cat)} ({count})
+                {categoryLabel(cat)} · {count}
               </button>
             )
           })}
@@ -96,14 +104,14 @@ const recipeListJsonLd = {
     </div>
   </section>
 
-  <!-- Recipes Grid -->
-  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
+  <!-- Unboxed Photographic Recipe Exhibition -->
+  <section class="py-12 sm:py-20 px-5 sm:px-8 lg:px-10 bg-snow-white">
     <div class="mx-auto max-w-7xl">
       <p id="recipe-count-live" class="sr-only" aria-live="polite"></p>
 
-      <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
         {safeDishes.map((dish: any, i: number) => {
-          const thumb = dish.image ? sanityImageUrl(dish.image, 680, 480) : ''
+          const thumb = dish.image ? sanityImageUrl(dish.image, 760, 580) : ''
           const modalImg = dish.image ? sanityImageUrl(dish.image, 960, 620) : ''
           const payload = JSON.stringify({
             name: dish.name,
@@ -126,87 +134,66 @@ const recipeListJsonLd = {
             <article
               data-recipe-card
               data-category={dish.category || 'Other'}
-              class={`reveal reveal-delay-${(i % 3) + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}
+              class={`reveal-curtain reveal-delay-${(i % 3) + 1} group flex flex-col`}
             >
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-glacial-frost img-zoom">
-                {thumb && (
-                  <img
-                    src={thumb}
-                    alt={dish.name}
-                    width="680"
-                    height="480"
-                    loading={i < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    class="w-full h-full object-cover"
-                  />
-                )}
-                {dish.category && (
-                  <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-mountain-teal/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-glacial-slate">
-                    {categoryLabel(dish.category)}
+              <button
+                type="button"
+                data-recipe-trigger
+                data-recipe-json={payload}
+                class="block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-mountain-teal space-y-5"
+              >
+                <div class="photo-canvas aspect-[4/3] w-full rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.2)]">
+                  {thumb && (
+                    <img
+                      src={thumb}
+                      alt={dish.name}
+                      width="760"
+                      height="580"
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="w-full h-full object-cover"
+                    />
+                  )}
+                  <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                    {dish.category && (
+                      <span class="frost-glass px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] text-glacial-slate">
+                        {categoryLabel(dish.category)}
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    class="absolute bottom-3.5 right-3.5 frost-glass px-3.5 py-1.5 rounded-full text-xs font-semibold text-glacial-slate opacity-90 group-hover:bg-glacial-slate group-hover:text-snow-white transition-all"
+                  >
+                    Open Recipe →
                   </span>
-                )}
-                {dish.course && (
-                  <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-saffron-tint/95 border border-saffron-gold/25 text-[11px] font-semibold text-saffron-deep">
-                    {dish.course}
-                  </span>
-                )}
-              </div>
+                </div>
 
-              <div class="p-6 flex-1 flex flex-col justify-between gap-5">
-                <div class="space-y-2.5">
-                  <h2 class="font-serif text-2xl sm:text-[1.65rem] font-semibold text-glacial-slate leading-snug">
+                <div class="space-y-2.5 px-1">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-mountain-teal">
+                    <span>{dish.course || 'Signature'}</span>
+                    <span>{[dish.prepTime, dish.difficulty].filter(Boolean).join(' · ')}</span>
+                  </div>
+                  <h2 class="font-serif text-3xl font-medium text-glacial-slate group-hover:text-mountain-teal transition-colors leading-tight">
                     {dish.name}
                   </h2>
                   {dish.description && (
-                    <p class="text-sm text-muted-slate leading-relaxed line-clamp-3">{dish.description}</p>
+                    <p class="text-sm text-muted-slate leading-relaxed line-clamp-2">{dish.description}</p>
                   )}
                 </div>
+              </button>
 
-                <div class="space-y-4">
-                  <div class="flex flex-wrap gap-2 text-xs text-mountain-teal font-medium">
-                    {dish.prepTime && (
-                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
-                        Prep: {dish.prepTime}
-                      </span>
-                    )}
-                    {dish.cookTime && (
-                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
-                        Cook: {dish.cookTime}
-                      </span>
-                    )}
-                    {dish.difficulty && (
-                      <span class="px-2.5 py-1 rounded-lg bg-glacial-frost border border-mountain-teal/10">
-                        {dish.difficulty}
-                      </span>
-                    )}
-                  </div>
-
-                  <div class="pt-3.5 border-t border-mountain-teal/10 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      data-recipe-trigger
-                      data-recipe-json={payload}
-                      class="inline-flex items-center gap-2 text-sm font-semibold text-glacial-slate hover:text-mountain-teal transition-colors cursor-pointer"
-                    >
-                      Open Full Recipe
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </button>
-
-                    {dish.recipePdfUrl && (
-                      <a
-                        href={dish.recipePdfUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-xs font-semibold text-saffron-deep hover:text-glacial-slate underline underline-offset-4"
-                      >
-                        PDF Card
-                      </a>
-                    )}
-                  </div>
+              {dish.recipePdfUrl && (
+                <div class="pt-3 px-1">
+                  <a
+                    href={dish.recipePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-sweep text-xs font-semibold uppercase tracking-[0.16em] text-saffron-deep"
+                  >
+                    Download PDF Recipe Card ↗
+                  </a>
                 </div>
-              </div>
+              )}
             </article>
           )
         })}
@@ -214,23 +201,17 @@ const recipeListJsonLd = {
     </div>
   </section>
 
-  <!-- ACF Official PDF Recipes Callout -->
-  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-glacial-frost border-t border-mountain-teal/10">
-    <div class="mx-auto max-w-5xl rounded-3xl bg-snow-white border border-mountain-teal/15 p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-2 text-center md:text-left">
-        <p class="editorial-eyebrow">Official ACF Publications</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-glacial-slate">
+  <!-- Unboxed ACF Archive Strip -->
+  <section class="py-16 px-5 sm:px-8 lg:px-10 glacial-wash">
+    <div class="mx-auto max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-6 py-8 border-y border-mountain-teal/15">
+      <div class="space-y-1.5">
+        <p class="editorial-eyebrow text-saffron-deep">Official ACF Publications</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-glacial-slate">
           Downloadable ACF Chicago Recipe PDFs
         </h2>
-        <p class="text-sm text-muted-slate">
-          Access Chef Surendra’s published Chicken Tikka and Saag Paneer PDFs directly from the ACF archive.
-        </p>
       </div>
-      <a
-        href="/acf"
-        class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
-      >
-        Explore ACF Recipes →
+      <a href="/acf" data-magnetic class="btn-editorial self-start md:self-auto">
+        Explore ACF Archive →
       </a>
     </div>
   </section>
@@ -254,10 +235,7 @@ const recipeListJsonLd = {
         b.setAttribute('aria-pressed', String(active))
         b.classList.toggle('bg-glacial-slate', active)
         b.classList.toggle('text-snow-white', active)
-        b.classList.toggle('border-glacial-slate', active)
-        b.classList.toggle('bg-snow-white', !active)
         b.classList.toggle('text-glacial-slate', !active)
-        b.classList.toggle('border-mountain-teal/20', !active)
       })
 
       cards.forEach((card) => {
@@ -269,9 +247,7 @@ const recipeListJsonLd = {
         }
       })
 
-      if (live) {
-        live.textContent = `Showing ${visibleCount} recipes`
-      }
+      if (live) live.textContent = `Showing ${visibleCount} recipes`
     })
   })
 </script>

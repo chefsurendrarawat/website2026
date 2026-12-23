@@ -7,13 +7,11 @@ interface Props {
 const { variant = 'strip', poster = '/images/book/poster-2.webp' } = Astro.props
 ---
 {variant === 'strip' ? (
-  <aside aria-label="Book promotion" class="bg-ice-mist border-y border-mountain-teal/15">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-      <a
-        href="/book"
-        class="group flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl bg-snow-white/90 border border-mountain-teal/15 px-5 py-4 sm:px-7 sm:py-5 hover:border-saffron-gold/50 transition-all shadow-xs"
-      >
-        <div class="flex items-center gap-4 sm:gap-5 text-left">
+  <aside aria-label="The Mountain Kitchen book feature" class="bg-glacial-frost/80">
+    <div class="hairline" aria-hidden="true"></div>
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-10">
+      <a href="/book" class="group flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-6">
           <img
             src={poster}
             alt="The Mountain Kitchen book cover"
@@ -21,30 +19,26 @@ const { variant = 'strip', poster = '/images/book/poster-2.webp' } = Astro.props
             height="876"
             loading="lazy"
             decoding="async"
-            class="w-14 h-[70px] sm:w-16 sm:h-20 object-cover rounded-xl border border-saffron-gold/30 shadow-xs shrink-0"
+            class="w-16 h-20 object-cover rounded-lg shadow-md group-hover:-translate-y-1 transition-transform duration-500 shrink-0"
           />
           <div class="space-y-1">
-            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-saffron-deep">Published Memoir · Out Now</p>
-            <p class="font-serif text-xl sm:text-2xl font-semibold text-glacial-slate leading-tight">
+            <p class="editorial-eyebrow text-saffron-deep">Debut Book · Out Now</p>
+            <p class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate group-hover:text-mountain-teal transition-colors">
               The Mountain Kitchen
             </p>
-            <p class="text-xs sm:text-sm text-muted-slate">
-              A Journey from a Himalayan Village to an American Kitchen — Kindle &amp; Print
-            </p>
+            <p class="text-sm text-muted-slate">Available on Amazon Kindle &amp; StoryMonk Print</p>
           </div>
         </div>
-        <span class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-xs sm:text-sm font-semibold group-hover:bg-mountain-teal transition-colors">
-          Order Your Copy
-          <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
+        <span class="link-sweep text-sm font-semibold text-glacial-slate shrink-0">
+          Order Your Copy <span aria-hidden="true">→</span>
         </span>
       </a>
     </div>
+    <div class="hairline" aria-hidden="true"></div>
   </aside>
 ) : (
-  <a href="/book" class="group block glacial-card rounded-2xl overflow-hidden">
-    <div class="relative aspect-[4/3] overflow-hidden bg-glacial-frost img-zoom">
+  <a href="/book" class="group block space-y-4">
+    <div class="photo-canvas aspect-[4/5] rounded-2xl">
       <img
         src={poster}
         alt="The Mountain Kitchen"
@@ -54,13 +48,10 @@ const { variant = 'strip', poster = '/images/book/poster-2.webp' } = Astro.props
         decoding="async"
         class="w-full h-full object-cover"
       />
-      <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-snow-white/92 backdrop-blur-md border border-saffron-gold/30 text-[11px] font-bold uppercase tracking-[0.15em] text-saffron-deep">
-        Debut Book
-      </span>
     </div>
-    <div class="p-5 space-y-1.5">
-      <p class="font-serif text-xl font-semibold text-glacial-slate group-hover:text-mountain-teal transition-colors">The Mountain Kitchen</p>
-      <p class="text-xs text-muted-slate leading-relaxed">A Journey from a Himalayan Village to an American Kitchen</p>
+    <div class="space-y-1">
+      <p class="editorial-eyebrow text-saffron-deep">Debut Book</p>
+      <p class="font-serif text-2xl font-medium text-glacial-slate group-hover:text-mountain-teal transition-colors">The Mountain Kitchen</p>
     </div>
   </a>
 )}

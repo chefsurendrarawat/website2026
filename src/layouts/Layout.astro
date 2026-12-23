@@ -1,140 +1,210 @@
 ---
 import '@/styles/global.css'
 
+interface BreadcrumbItem {
+  name: string
+  url: string
+}
+
 interface Props {
   title?: string
   description?: string
   canonical?: string
   image?: string
+  imageAlt?: string
   type?: string
+  breadcrumbs?: BreadcrumbItem[]
+  preloadHero?: string
 }
 
 const {
-  title = "Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL",
-  description = "Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF Bronze Medalist, Oberoi alumnus, author of The Mountain Kitchen, with 16+ years mastering Himalayan cuisine and French patisserie.",
-  canonical = "https://chefsurendrarawat.com",
-  image = "https://chefsurendrarawat.com/og-image.jpg",
-  type = "website",
+  title = 'Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL',
+  description = 'Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, author of The Mountain Kitchen, with 16+ years mastering Himalayan cuisine and French patisserie.',
+  canonical = 'https://chefsurendrarawat.com/',
+  image = 'https://chefsurendrarawat.com/og-image.jpg',
+  imageAlt = 'Chef Surendra Rawat — Executive Chef specializing in Himalayan cuisine and French patisserie',
+  type = 'website',
+  breadcrumbs = [],
+  preloadHero = '',
 } = Astro.props
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://chefsurendrarawat.com/#person",
-  "name": "Chef Surendra Rawat",
-  "alternateName": "Chef Surendra Singh Rawat",
-  "jobTitle": "Executive Chef",
-  "url": "https://chefsurendrarawat.com",
-  "image": "https://chefsurendrarawat.com/chef-surendra-rawat-hero.webp",
-  "sameAs": [
-    "https://www.instagram.com/surendrasinghrawat91",
-    "https://www.youtube.com/@ChefSurendraRawat",
-    "https://www.linkedin.com/in/surendra-rawat-834455129",
-    "https://www.facebook.com/share/1HoVjpeRW2/",
-    "https://medium.com/@chefsurendrarawat"
-  ],
-  "worksFor": { "@id": "https://chefsurendrarawat.com/#restaurant" },
-  "alumniOf": { "@type": "Organization", "name": "The Oberoi Group" },
-  "memberOf": [
-    { "@type": "Organization", "name": "American Culinary Federation" },
-    { "@type": "Organization", "name": "Indian Culinary Forum" },
-    { "@type": "Organization", "name": "Chefs Guild of India" }
-  ],
-  "knowsAbout": ["Himalayan Cuisine", "Uttarakhand Cuisine", "North Indian Cuisine", "Nepalese Cuisine", "French Patisserie"],
-  "award": ["ACF Bronze Medal 2026", "Marquis Who's Who Honored Listee", "ACF Chicago Spotlight Member", "ServSafe Certified"]
+const siteUrl = 'https://chefsurendrarawat.com'
+const normalizedCanonical = canonical.startsWith('http')
+  ? canonical
+  : `${siteUrl}${canonical.startsWith('/') ? canonical : `/${canonical}`}`
+
+const graph: Record<string, any>[] = [
+  {
+    '@type': 'Person',
+    '@id': `${siteUrl}/#person`,
+    name: 'Chef Surendra Rawat',
+    alternateName: ['Chef Surendra Singh Rawat', 'Surendra Rawat'],
+    jobTitle: 'Executive Chef',
+    description:
+      'Executive Chef at India Palace Restaurant in Wheaton, IL, specializing in Himalayan Garhwali cuisine, North Indian classics, and French patisserie.',
+    url: siteUrl,
+    image: `${siteUrl}/chef-surendra-rawat-hero.webp`,
+    email: 'mailto:chefsurendrar@gmail.com',
+    telephone: '+1-224-261-5963',
+    sameAs: [
+      'https://www.instagram.com/surendrasinghrawat91',
+      'https://www.youtube.com/@ChefSurendraRawat',
+      'https://www.linkedin.com/in/surendra-rawat-834455129',
+      'https://www.facebook.com/share/1HoVjpeRW2/',
+      'https://medium.com/@chefsurendrarawat',
+    ],
+    worksFor: { '@id': `${siteUrl}/#restaurant` },
+    alumniOf: { '@type': 'Organization', name: 'The Oberoi Group' },
+    memberOf: [
+      { '@type': 'Organization', name: 'American Culinary Federation' },
+      { '@type': 'Organization', name: 'Indian Culinary Forum' },
+      { '@type': 'Organization', name: 'Chefs Guild of India' },
+      { '@type': 'Organization', name: 'Worldchefs' },
+    ],
+    knowsAbout: [
+      'Himalayan Cuisine',
+      'Uttarakhand Garhwali Cuisine',
+      'North Indian Cuisine',
+      'Nepalese Cuisine',
+      'French Patisserie',
+      'Private Dining',
+    ],
+    award: [
+      'ACF Bronze Medal 2026',
+      "Marquis Who's Who Honored Listee",
+      'ACF Chicago Spotlight Member',
+      'ServSafe Certified',
+    ],
+  },
+  {
+    '@type': 'Restaurant',
+    '@id': `${siteUrl}/#restaurant`,
+    name: 'India Palace Restaurant',
+    url: siteUrl,
+    servesCuisine: ['Indian', 'Himalayan', 'North Indian'],
+    telephone: '+1-224-261-5963',
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '242 E Geneva Rd',
+      addressLocality: 'Wheaton',
+      addressRegion: 'IL',
+      postalCode: '60187',
+      addressCountry: 'US',
+    },
+    employee: { '@id': `${siteUrl}/#person` },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: siteUrl,
+    name: 'Chef Surendra Rawat',
+    description,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${siteUrl}/#person` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${normalizedCanonical}#webpage`,
+    url: normalizedCanonical,
+    name: title,
+    description,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#person` },
+    inLanguage: 'en-US',
+  },
+]
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      item: b.url.startsWith('http') ? b.url : `${siteUrl}${b.url}`,
+    })),
+  })
 }
 
-const restaurantJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  "@id": "https://chefsurendrarawat.com/#restaurant",
-  "name": "India Palace Restaurant",
-  "servesCuisine": ["Indian", "Himalayan", "North Indian"],
-  "telephone": "+1-224-261-5963",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "242 E Geneva Rd",
-    "addressLocality": "Wheaton",
-    "addressRegion": "IL",
-    "postalCode": "60187",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 41.8661,
-    "longitude": -88.1070
-  },
-  "employee": { "@id": "https://chefsurendrarawat.com/#person" }
-}
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "url": "https://chefsurendrarawat.com",
-  "name": "Chef Surendra Rawat",
-  "inLanguage": "en-US",
-  "publisher": { "@id": "https://chefsurendrarawat.com/#person" }
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content={description} />
   <title>{title}</title>
-  <link rel="canonical" href={canonical} />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={normalizedCanonical} />
+  <link rel="alternate" hreflang="en-us" href={normalizedCanonical} />
+  <link rel="alternate" hreflang="x-default" href={normalizedCanonical} />
 
-  <!-- Performance Preconnects -->
+  <!-- Cross-Document View Transition Render Guard -->
+  <link rel="expect" href="#main-content" blocking="render" />
+
+  <!-- Performance Resource Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://cdn.sanity.io" />
   <link rel="dns-prefetch" href="https://i.ytimg.com" />
+  {preloadHero && (
+    <link rel="preload" as="image" href={preloadHero} fetchpriority="high" type="image/webp" />
+  )}
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Icons & Manifest -->
+  <!-- Favicons, PWA & Indexing -->
   <link rel="icon" type="image/jpeg" sizes="192x192" href="/icon-192.jpg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-  <!-- SEO & Geo Metadata -->
+  <!-- Search Engine & SEM Metadata -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#FAFCFE" />
   <meta name="color-scheme" content="light" />
   <meta name="author" content="Chef Surendra Rawat" />
+  <meta name="publisher" content="Chef Surendra Rawat" />
   <meta name="geo.region" content="US-IL" />
   <meta name="geo.placename" content="Wheaton, Illinois" />
-  <meta name="geo.position" content="41.8661;-88.1070" />
-  <meta name="keywords" content="Chef Surendra Rawat, Executive Chef Chicago, Himalayan Cuisine, India Palace Restaurant Wheaton, ACF Chef, Private Chef Chicago, The Mountain Kitchen" />
+  <meta
+    name="keywords"
+    content="Chef Surendra Rawat, Executive Chef Chicago, Executive Chef Wheaton IL, Himalayan Cuisine, Uttarakhand Food, India Palace Restaurant Wheaton, ACF Bronze Medalist, Private Chef Chicago, Indian Catering Wheaton, The Mountain Kitchen"
+  />
 
   <!-- OpenGraph -->
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
-  <meta property="og:url" content={canonical} />
+  <meta property="og:url" content={normalizedCanonical} />
   <meta property="og:image" content={image} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Chef Surendra Rawat" />
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:site" content="@ChefSurendraRawat" />
   <meta name="twitter:creator" content="@ChefSurendraRawat" />
 
-  <!-- Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(restaurantJsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+  <!-- Structured Data Graph -->
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <slot name="head" />
 </head>
-<body class="bg-snow-white text-muted-slate font-sans antialiased selection:bg-ice-mist selection:text-glacial-slate">
+<body class="bg-snow-white text-muted-slate font-sans antialiased">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -146,30 +216,30 @@ const websiteJsonLd = {
 
   <slot name="footer" />
 
-  <!-- Frosted Snow-White Native Image Lightbox -->
-  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Enlarged image preview">
-    <div class="relative rounded-2xl bg-snow-white/95 border border-mountain-teal/15 p-3 sm:p-4 shadow-2xl">
-      <div class="flex items-center justify-between gap-4 pb-3 px-1 border-b border-mountain-teal/10">
-        <p id="lightbox-caption" class="font-serif text-lg sm:text-xl font-semibold text-glacial-slate truncate"></p>
+  <!-- Frosted Snow-White Native Lightbox -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Enlarged photograph preview">
+    <div class="relative rounded-3xl bg-snow-white/95 border border-mountain-teal/12 p-3 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-3 px-1">
+        <p id="lightbox-caption" class="font-serif text-xl sm:text-2xl font-medium text-glacial-slate truncate"></p>
         <form method="dialog">
           <button
             type="submit"
             autofocus
             aria-label="Close image preview"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ice-mist text-glacial-slate border border-mountain-teal/15 hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ice-mist text-glacial-slate hover:bg-glacial-slate hover:text-snow-white transition-colors shrink-0 cursor-pointer"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </form>
       </div>
-      <div class="pt-3 flex items-center justify-center">
+      <div class="flex items-center justify-center overflow-hidden rounded-2xl bg-glacial-frost">
         <img
           id="lightbox-img"
           src=""
           alt=""
-          class="max-h-[78dvh] max-w-[88vw] w-auto h-auto object-contain rounded-xl bg-glacial-frost"
+          class="max-h-[78dvh] max-w-[88vw] w-auto h-auto object-contain"
         />
       </div>
     </div>
@@ -181,9 +251,11 @@ const websiteJsonLd = {
     inject()
     injectSpeedInsights()
 
-    // 1. Lightweight GPU-only scroll reveal (<1KB)
-    const revealEls = document.querySelectorAll('.reveal')
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // 1. GPU-Only Scroll Reveal Choreography
+    const revealTargets = document.querySelectorAll('.reveal, .reveal-curtain')
+    if ('IntersectionObserver' in window && !reducedMotion) {
       const io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -193,14 +265,50 @@ const websiteJsonLd = {
             }
           }
         },
-        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
       )
-      revealEls.forEach((el) => io.observe(el))
+      revealTargets.forEach((el) => io.observe(el))
     } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'))
+      revealTargets.forEach((el) => el.classList.add('is-visible'))
     }
 
-    // 2. Safari fallback for native <dialog closedby="any">
+    // 2. Morphing Header State on Scroll
+    const header = document.querySelector<HTMLElement>('.site-header')
+    if (header) {
+      let ticking = false
+      const syncHeader = () => {
+        header.dataset.scrolled = window.scrollY > 36 ? 'true' : 'false'
+        ticking = false
+      }
+      syncHeader()
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true
+            requestAnimationFrame(syncHeader)
+          }
+        },
+        { passive: true }
+      )
+    }
+
+    // 3. Subtle Magnetic Pointer Micro-Interaction (Fine Pointer Only)
+    if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect()
+          const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8
+          const y = ((e.clientY - rect.top) / rect.height - 0.5) * 6
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
+        })
+        el.addEventListener('pointerleave', () => {
+          el.style.transform = ''
+        })
+      })
+    }
+
+    // 4. Safari fallback for native <dialog closedby="any">
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e: PointerEvent, dialog: HTMLDialogElement) => {
         const r = dialog.getBoundingClientRect()
@@ -217,7 +325,7 @@ const websiteJsonLd = {
       })
     }
 
-    // 3. Global frosted light-mode Image Lightbox
+    // 5. Global Lightbox Trigger
     const lightbox = document.getElementById('lightbox-dialog') as HTMLDialogElement | null
     const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null
     const lightboxCaption = document.getElementById('lightbox-caption')
@@ -242,7 +350,7 @@ const websiteJsonLd = {
       lightbox.showModal()
     })
 
-    // 4. Global YouTube Facade click-to-load (zero iframes on initial load)
+    // 6. Zero-Iframe YouTube Facade Click Handler
     document.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-yt-facade]')
       if (!btn) return

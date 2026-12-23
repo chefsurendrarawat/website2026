@@ -26,7 +26,7 @@ const categoryNames: Record<string, string> = {
   trends: 'Industry Trends',
 }
 
-const heroImg = post?.mainImage ? sanityImageUrl(post.mainImage, 1200, 675) : ''
+const heroImg = post?.mainImage ? sanityImageUrl(post.mainImage, 1280, 720) : ''
 const catLabel = post?.category ? categoryNames[post.category] || post.category : ''
 const blocks = Array.isArray(post?.body) ? post.body : []
 
@@ -47,34 +47,32 @@ const articleJsonLd = {
   description={post?.excerpt || 'A culinary essay by Executive Chef Surendra Rawat.'}
   canonical={`https://chefsurendrarawat.com/blog/${slug}`}
   image={heroImg || 'https://chefsurendrarawat.com/og-image.jpg'}
+  imageAlt={post?.title || 'Culinary Journal'}
   type="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Journal', url: '/blog' },
+    { name: post?.title || 'Article', url: `/blog/${slug}` },
+  ]}
 >
-  <Header slot="header" />
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
   </Fragment>
 
-  <article class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-snow-white">
-    <div class="mx-auto max-w-3xl">
-      <a
-        href="/blog"
-        class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-mountain-teal hover:text-glacial-slate transition-colors mb-8"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        Back to Culinary Journal
+  <Header slot="header" />
+
+  <article class="pt-10 pb-24 sm:pt-16 sm:pb-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+    <div class="mx-auto max-w-4xl">
+      <a href="/blog" class="link-sweep text-xs font-semibold uppercase tracking-[0.2em] text-mountain-teal mb-10">
+        ← Culinary Journal
       </a>
 
-      <header class="space-y-5 mb-10">
-        <div class="flex flex-wrap items-center gap-3 text-xs">
-          {catLabel && (
-            <span class="px-3.5 py-1 rounded-full bg-ice-mist text-glacial-slate font-semibold uppercase tracking-[0.16em]">
-              {catLabel}
-            </span>
-          )}
+      <header class="space-y-6 mb-12">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em]">
+          {catLabel && <span class="text-saffron-deep">{catLabel}</span>}
+          {catLabel && post?.publishedAt && <span class="text-mountain-teal/40">·</span>}
           {post?.publishedAt && (
-            <time datetime={post.publishedAt} class="font-medium text-muted-slate">
+            <time datetime={post.publishedAt} class="text-mountain-teal">
               {new Date(post.publishedAt).toLocaleDateString('en-US', {
                 month: 'long',
                 day: 'numeric',
@@ -84,31 +82,31 @@ const articleJsonLd = {
           )}
         </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-glacial-slate tracking-[-0.02em] leading-[1.08]">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-glacial-slate tracking-[-0.025em] leading-[1.06]">
           {post?.title}
         </h1>
 
         {post?.excerpt && (
-          <p class="text-lg text-muted-slate leading-relaxed border-l-2 border-saffron-gold/55 pl-5">
+          <p class="text-lg sm:text-xl text-muted-slate leading-relaxed max-w-2xl">
             {post.excerpt}
           </p>
         )}
       </header>
 
       {heroImg && (
-        <div class="mb-10 rounded-3xl overflow-hidden bg-glacial-frost p-2 border border-mountain-teal/15 shadow-xs">
+        <div class="mb-14">
           <button
             type="button"
             data-lightbox
             data-lightbox-src={sanityImageUrl(post.mainImage, 1600)}
             data-lightbox-caption={post.title}
-            class="block w-full aspect-[16/9] overflow-hidden rounded-2xl cursor-zoom-in img-zoom"
+            class="photo-canvas block w-full aspect-[16/9] rounded-3xl shadow-[0_28px_60px_-28px_rgba(20,58,89,0.22)] cursor-zoom-in"
           >
             <img
               src={heroImg}
               alt={post.title}
-              width="1200"
-              height="675"
+              width="1280"
+              height="720"
               loading="eager"
               fetchpriority="high"
               class="w-full h-full object-cover"
@@ -117,21 +115,21 @@ const articleJsonLd = {
         </div>
       )}
 
-      <!-- Portable Text Body -->
-      <div class="space-y-6 text-base sm:text-[1.0625rem] text-muted-slate leading-[1.8]">
+      <!-- Serene Longform Reading Column -->
+      <div class="mx-auto max-w-[68ch] space-y-6 text-base sm:text-[1.08rem] text-muted-slate leading-[1.85]">
         {blocks.map((block: any) => {
           if (block._type === 'image') {
-            const inlineSrc = sanityImageUrl(block, 1000)
+            const inlineSrc = sanityImageUrl(block, 1100)
             return inlineSrc ? (
-              <figure class="my-8 rounded-2xl overflow-hidden border border-mountain-teal/15 bg-glacial-frost p-2">
+              <figure class="my-10 photo-canvas rounded-2xl">
                 <img
                   src={inlineSrc}
                   alt={block.alt || post?.title || ''}
-                  width="1000"
-                  height="650"
+                  width="1100"
+                  height="700"
                   loading="lazy"
                   decoding="async"
-                  class="w-full h-auto rounded-xl object-cover"
+                  class="w-full h-auto object-cover"
                 />
               </figure>
             ) : null
@@ -142,21 +140,21 @@ const articleJsonLd = {
           if (!text.trim()) return null
 
           if (block.style === 'h2') {
-            return <h2 class="font-serif text-3xl font-semibold text-glacial-slate pt-4 leading-snug">{text}</h2>
+            return <h2 class="font-serif text-3xl sm:text-4xl font-medium text-glacial-slate pt-6 leading-snug">{text}</h2>
           }
           if (block.style === 'h3') {
-            return <h3 class="font-serif text-2xl font-semibold text-glacial-slate pt-3 leading-snug">{text}</h3>
+            return <h3 class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate pt-4 leading-snug">{text}</h3>
           }
           if (block.style === 'blockquote') {
             return (
-              <blockquote class="my-6 pl-5 border-l-2 border-saffron-gold font-serif text-xl italic text-glacial-slate leading-relaxed">
+              <blockquote class="my-8 pl-6 border-l border-saffron-gold font-serif text-2xl italic text-glacial-slate leading-relaxed">
                 {text}
               </blockquote>
             )
           }
           if (block.listItem) {
             return (
-              <p class="pl-5 relative before:content-['•'] before:absolute before:left-1 before:text-saffron-gold">
+              <p class="pl-6 relative before:content-['—'] before:absolute before:left-0 before:text-saffron-gold">
                 {text}
               </p>
             )
@@ -165,8 +163,8 @@ const articleJsonLd = {
         })}
       </div>
 
-      <!-- Author Signature Card -->
-      <footer class="mt-14 pt-8 border-t border-mountain-teal/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <!-- Author Signature -->
+      <footer class="mx-auto max-w-[68ch] mt-16 pt-8 border-t border-mountain-teal/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="flex items-center gap-4">
           <img
             src="/icon-192.webp"
@@ -175,18 +173,15 @@ const articleJsonLd = {
             height="56"
             loading="lazy"
             decoding="async"
-            class="w-14 h-14 rounded-full object-cover ring-2 ring-saffron-gold/30"
+            class="w-14 h-14 rounded-full object-cover ring-1 ring-saffron-gold/40"
           />
           <div>
-            <p class="font-serif text-xl font-semibold text-glacial-slate">Chef Surendra Rawat</p>
-            <p class="text-xs text-mountain-teal font-medium">Executive Chef · India Palace, Wheaton IL</p>
+            <p class="font-serif text-2xl font-medium text-glacial-slate">Chef Surendra Rawat</p>
+            <p class="text-xs uppercase tracking-[0.16em] text-mountain-teal font-semibold">Executive Chef · India Palace, Wheaton</p>
           </div>
         </div>
-        <a
-          href="/blog"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ice-mist text-glacial-slate text-xs font-semibold hover:bg-glacial-slate hover:text-snow-white transition-colors self-start sm:self-auto"
-        >
-          ← All Journal Entries
+        <a href="/blog" class="link-sweep text-xs font-semibold uppercase tracking-[0.18em] text-glacial-slate self-start sm:self-auto">
+          ← All Essays
         </a>
       </footer>
     </div>

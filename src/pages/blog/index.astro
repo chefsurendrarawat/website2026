@@ -11,6 +11,7 @@ const [posts, settings] = await Promise.all([
 ])
 
 const safePosts = (posts || []).filter((p: any) => p?.slug?.current)
+const [leadPost, ...otherPosts] = safePosts
 
 const categoryNames: Record<string, string> = {
   recipes: 'Recipes & Food',
@@ -24,103 +25,149 @@ const categoryNames: Record<string, string> = {
   title="Culinary Journal | Chef Surendra Rawat — Stories & Himalayan Insights"
   description="Read essays, behind-the-scenes culinary notes, and stories of Uttarakhand food culture by Executive Chef Surendra Rawat."
   canonical="https://chefsurendrarawat.com/blog"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Culinary Journal', url: '/blog' },
+  ]}
 >
   <Header slot="header" />
 
   <!-- Editorial Header -->
-  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-glacial-frost to-snow-white border-b border-mountain-teal/10">
-    <div class="mx-auto max-w-4xl text-center space-y-4">
-      <p class="editorial-eyebrow">Essays &amp; Kitchen Notes</p>
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-glacial-slate tracking-[-0.025em] leading-[1.06]">
-        Culinary Journal
-      </h1>
-      <p class="text-base sm:text-lg text-muted-slate max-w-2xl mx-auto leading-relaxed">
-        Reflections on Himalayan foodways, seasonal spices, hospitality leadership, and culinary life in Chicagoland.
+  <section class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-5 sm:px-8 lg:px-10 silk-canvas">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 space-y-4">
+        <p class="editorial-eyebrow text-saffron-deep hero-enter">Essays &amp; Kitchen Dispatches</p>
+        <h1 class="display-hero hero-enter hero-enter-delay-1">
+          Culinary <span class="italic font-normal text-mountain-teal">Journal</span>
+        </h1>
+      </div>
+      <p class="lg:col-span-4 text-base text-muted-slate leading-relaxed hero-enter hero-enter-delay-2">
+        Reflections on Himalayan foodways, heirloom spice blending, hospitality craft, and culinary life in Chicagoland.
       </p>
     </div>
   </section>
 
-  <!-- Blog Posts Grid -->
-  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-snow-white">
-    <div class="mx-auto max-w-7xl">
-      {safePosts.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {safePosts.map((post: any, i: number) => {
-            const imgUrl = post.mainImage ? sanityImageUrl(post.mainImage, 720, 450) : ''
-            const catLabel = categoryNames[post.category] || post.category
-            return (
-              <article class={`reveal reveal-delay-${(i % 3) + 1} glacial-card rounded-2xl overflow-hidden flex flex-col`}>
-                <a href={`/blog/${post.slug.current}`} class="group flex flex-col flex-1">
-                  {imgUrl && (
-                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-glacial-frost img-zoom">
-                      <img
-                        src={imgUrl}
-                        alt={post.title}
-                        width="720"
-                        height="450"
-                        loading={i < 3 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        class="w-full h-full object-cover"
-                      />
-                    </div>
-                  )}
-                  <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                    <div class="space-y-3">
-                      <div class="flex flex-wrap items-center gap-2.5 text-xs">
-                        {catLabel && (
-                          <span class="px-3 py-1 rounded-full bg-ice-mist text-glacial-slate font-semibold uppercase tracking-[0.14em]">
-                            {catLabel}
-                          </span>
-                        )}
-                        {post.publishedAt && (
-                          <time datetime={post.publishedAt} class="text-muted-slate font-medium">
-                            {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                              month: 'short',
-                              day: 'numeric',
-                              year: 'numeric',
-                            })}
-                          </time>
-                        )}
-                      </div>
-                      <h2 class="font-serif text-2xl font-semibold text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
-                        {post.title}
-                      </h2>
-                      {post.excerpt && (
-                        <p class="text-sm text-muted-slate leading-relaxed line-clamp-3">{post.excerpt}</p>
-                      )}
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-mountain-teal pt-3 border-t border-mountain-teal/10">
-                      Read Essay
-                      <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
-                    </span>
-                  </div>
+  <section class="py-12 sm:py-20 px-5 sm:px-8 lg:px-10 bg-snow-white">
+    <div class="mx-auto max-w-7xl space-y-20">
+      {leadPost ? (
+        <>
+          <!-- Lead Feature Essay (Unboxed Magazine Spread) -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-16 border-b border-mountain-teal/15 reveal">
+            {leadPost.mainImage && (
+              <a
+                href={`/blog/${leadPost.slug.current}`}
+                class="lg:col-span-7 photo-canvas aspect-[16/10] rounded-3xl shadow-[0_28px_60px_-28px_rgba(20,58,89,0.22)] block"
+              >
+                <img
+                  src={sanityImageUrl(leadPost.mainImage, 1100, 680)}
+                  alt={leadPost.title}
+                  width="1100"
+                  height="680"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="w-full h-full object-cover"
+                />
+              </a>
+            )}
+            <div class="lg:col-span-5 space-y-5">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]">
+                {leadPost.category && (
+                  <span class="text-saffron-deep">{categoryNames[leadPost.category] || leadPost.category}</span>
+                )}
+                {leadPost.publishedAt && (
+                  <>
+                    <span class="text-mountain-teal/40">·</span>
+                    <time datetime={leadPost.publishedAt} class="text-mountain-teal">
+                      {new Date(leadPost.publishedAt).toLocaleDateString('en-US', {
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                    </time>
+                  </>
+                )}
+              </div>
+              <h2 class="font-serif text-3xl sm:text-5xl font-medium text-glacial-slate leading-[1.08]">
+                <a href={`/blog/${leadPost.slug.current}`} class="hover:text-mountain-teal transition-colors">
+                  {leadPost.title}
                 </a>
-              </article>
-            )
-          })}
-        </div>
+              </h2>
+              {leadPost.excerpt && (
+                <p class="text-base text-muted-slate leading-relaxed">{leadPost.excerpt}</p>
+              )}
+              <a href={`/blog/${leadPost.slug.current}`} class="link-sweep text-sm font-semibold text-glacial-slate pt-1">
+                Read Essay →
+              </a>
+            </div>
+          </article>
+
+          <!-- Remaining Essays Grid -->
+          {otherPosts.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+              {otherPosts.map((post: any, i: number) => {
+                const imgUrl = post.mainImage ? sanityImageUrl(post.mainImage, 720, 480) : ''
+                const catLabel = categoryNames[post.category] || post.category
+                return (
+                  <article class={`reveal-curtain reveal-delay-${(i % 3) + 1} group space-y-5`}>
+                    <a href={`/blog/${post.slug.current}`} class="block space-y-5">
+                      {imgUrl && (
+                        <div class="photo-canvas aspect-[16/10] rounded-2xl shadow-[0_20px_45px_-24px_rgba(20,58,89,0.18)]">
+                          <img
+                            src={imgUrl}
+                            alt={post.title}
+                            width="720"
+                            height="480"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <div class="space-y-2.5 px-1">
+                        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]">
+                          {catLabel && <span class="text-saffron-deep">{catLabel}</span>}
+                          {post.publishedAt && (
+                            <>
+                              <span class="text-mountain-teal/40">·</span>
+                              <time datetime={post.publishedAt} class="text-mountain-teal">
+                                {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                })}
+                              </time>
+                            </>
+                          )}
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate group-hover:text-mountain-teal transition-colors leading-snug">
+                          {post.title}
+                        </h2>
+                        {post.excerpt && (
+                          <p class="text-sm text-muted-slate leading-relaxed line-clamp-3">{post.excerpt}</p>
+                        )}
+                        <span class="link-sweep text-xs font-semibold uppercase tracking-[0.16em] text-glacial-slate pt-1">
+                          Read Essay →
+                        </span>
+                      </div>
+                    </a>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+        </>
       ) : (
-        <div class="max-w-xl mx-auto text-center rounded-3xl bg-glacial-frost border border-mountain-teal/12 p-10 space-y-4">
+        <div class="max-w-xl mx-auto text-center py-12 space-y-4">
           <p class="editorial-eyebrow">Coming Soon</p>
-          <h2 class="font-serif text-3xl font-semibold text-glacial-slate">New Dispatches In Preparation</h2>
-          <p class="text-sm sm:text-base text-muted-slate leading-relaxed">
-            In the meantime, explore Chef Surendra’s essays on Medium or browse his signature recipes.
+          <h2 class="display-section">Dispatches In Preparation</h2>
+          <p class="text-base text-muted-slate leading-relaxed">
+            Explore Chef Surendra’s essays on Medium or browse his signature Himalayan recipes.
           </p>
-          <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <a
-              href={settings?.medium || 'https://medium.com/@chefsurendrarawat'}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-6 py-3 rounded-full bg-glacial-slate text-snow-white text-sm font-semibold hover:bg-mountain-teal transition-colors"
-            >
-              Read on Medium
+          <div class="flex flex-wrap justify-center gap-4 pt-2">
+            <a href={settings?.medium || 'https://medium.com/@chefsurendrarawat'} target="_blank" rel="noopener noreferrer" class="btn-editorial">
+              Read on Medium ↗
             </a>
-            <a
-              href="/recipes"
-              class="px-6 py-3 rounded-full bg-snow-white text-glacial-slate border border-mountain-teal/20 text-sm font-semibold hover:bg-ice-mist transition-colors"
-            >
-              Browse Recipes
-            </a>
+            <a href="/recipes" class="btn-ghost">Browse Recipes</a>
           </div>
         </div>
       )}

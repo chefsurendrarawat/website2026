@@ -8,17 +8,13 @@ const orgs = [
   { name: 'Veggie Fest Chicago', logo: '/images/logos/veggie-fest.webp', w: 187, h: 140 },
 ]
 ---
-<section aria-label="Culinary affiliations and organizations" class="py-10 sm:py-12 bg-glacial-frost border-y border-mountain-teal/12 overflow-hidden">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6 text-center">
-    <p class="editorial-eyebrow">Guilds, Hospitality Houses &amp; Culinary Institutions</p>
-  </div>
-
+<section aria-label="Culinary affiliations and institutions" class="py-10 sm:py-14 bg-snow-white overflow-hidden">
   <div class="marquee-wrapper marquee-mask">
     <div class="animate-marquee items-center">
       {[...orgs, ...orgs].map((org, idx) => (
         <div
           aria-hidden={idx >= orgs.length ? 'true' : undefined}
-          class="shrink-0 mx-7 sm:mx-11 flex items-center gap-3.5 opacity-85 hover:opacity-100 transition-opacity"
+          class="shrink-0 mx-8 sm:mx-14 flex items-center gap-4 opacity-75 hover:opacity-100 transition-opacity duration-300"
         >
           <img
             src={org.logo}
@@ -27,11 +23,12 @@ const orgs = [
             height={org.h}
             loading="lazy"
             decoding="async"
-            class="h-10 sm:h-12 w-auto object-contain"
+            class="h-9 sm:h-11 w-auto object-contain"
           />
-          <span class="text-xs sm:text-sm font-semibold tracking-wide text-glacial-slate whitespace-nowrap">
+          <span class="font-serif text-lg sm:text-xl font-medium text-glacial-slate whitespace-nowrap">
             {org.name}
           </span>
+          <span class="ml-6 sm:ml-10 w-1 h-1 rounded-full bg-saffron-gold/70" aria-hidden="true"></span>
         </div>
       ))}
     </div>
