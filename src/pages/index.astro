@@ -3,13 +3,15 @@ import Layout from '@/layouts/Layout.astro'
 import Header from '@/components/Header.astro'
 import Hero from '@/components/Hero.astro'
 import OrganizationsTicker from '@/components/OrganizationsTicker.astro'
+import RestaurantShowcase from '@/components/RestaurantShowcase.astro'
 import BookBanner from '@/components/BookBanner.astro'
 import SocialBanner from '@/components/SocialBanner.astro'
 import Footer from '@/components/Footer.astro'
 import YouTubeFacade from '@/components/YouTubeFacade.astro'
 import RecipeModal from '@/components/RecipeModal.astro'
 import { fetchSanity, sanityImageUrl } from '@/lib/sanity'
-import { getYouTubeId } from '@/lib/youtube'
+import { getYouTubeId, mergeVideosWithLiveYouTube } from '@/lib/youtube'
+import { fetchLiveGoogleReviews } from '@/lib/googleReviews'
 import {
   dishesQuery,
   reviewsQuery,
@@ -19,7 +21,7 @@ import {
   siteSettingsQuery,
 } from '@/lib/queries'
 
-const [dishes, reviews, featuredVideos, allVideos, press, settings] = await Promise.all([
+const [dishes, sanityReviews, featuredVideos, allVideos, press, settings] = await Promise.all([
   fetchSanity<any[]>(dishesQuery),
   fetchSanity<any[]>(reviewsQuery),
   fetchSanity<any[]>(featuredVideosQuery),
@@ -29,11 +31,24 @@ const [dishes, reviews, featuredVideos, allVideos, press, settings] = await Prom
 ])
 
 const safeDishes = dishes || []
-const safeReviews = reviews || []
 const safePress = press || []
-const videos = (featuredVideos && featuredVideos.length > 0 ? featuredVideos : (allVideos || []).slice(0, 3)).filter(
-  (v: any) => Boolean(getYouTubeId(v?.youtubeUrl || ''))
-)
+
+const [mergedVideos, googleReviewData] = await Promise.all([
+  mergeVideosWithLiveYouTube(featuredVideos && featuredVideos.length > 0 ? featuredVideos : allVideos || []),
+  fetchLiveGoogleReviews(sanityReviews || []),
+])
+
+const videos = mergedVideos.slice(0, 3)
+const reviews = googleReviewData.reviews
+
+const ribbonItems = [
+  'Garhwali Heritage',
+  'French Patisserie',
+  'Himalayan Warmth',
+  'Executive Craft',
+  'India Palace Wheaton',
+  'ACF Bronze Medalist',
+]
 
 const faqs = [
   {
@@ -42,7 +57,7 @@ const faqs = [
   },
   {
     q: 'How far in advance should I inquire for private dining or catering?',
-    a: 'We recommend booking 2–4 weeks ahead for bespoke private dining and 4–6 weeks ahead for curated catering or culinary demonstrations. Last-minute dates are accommodated whenever the kitchen schedule permits.',
+    a: 'We recommend booking 2 to 4 weeks ahead for bespoke private dining and 4 to 6 weeks ahead for curated catering or culinary demonstrations. Last-minute dates are accommodated whenever the kitchen schedule permits.',
   },
   {
     q: 'Do you tailor menus for dietary preferences?',
@@ -54,7 +69,7 @@ const faqs = [
   },
   {
     q: 'Are menu tastings available prior to major celebrations?',
-    a: 'Yes — private tasting sessions are available for weddings, galas, and milestone celebrations of 50 or more guests.',
+    a: 'Yes, private tasting sessions are available for weddings, galas, and milestone celebrations of 50 or more guests.',
   },
 ]
 
@@ -67,10 +82,19 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 }
+
+function getInitials(name: string): string {
+  return (name || 'G')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((n) => n[0]?.toUpperCase() || '')
+    .join('')
+}
 ---
 <Layout
-  title="Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL"
-  description="Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen — uniting Himalayan heritage and French patisserie."
+  title="Chef Surendra Rawat | Executive Chef, Himalayan Cuisine in Wheaton IL"
+  description="Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen uniting Himalayan heritage and French patisserie."
   canonical="https://chefsurendrarawat.com/"
   preloadHero="/chef-surendra-rawat-hero.webp"
 >
@@ -86,10 +110,10 @@ const faqJsonLd = {
   <!-- Act II: Borderless Guilds & Institutions Marquee -->
   <OrganizationsTicker />
 
-  <!-- Act III: Unboxed Editorial Story Spread (Scroll-Parallax Photography) -->
+  <!-- Act III: Unboxed Editorial Story Spread (Clean Single Portrait) -->
   <section class="py-24 sm:py-36 px-5 sm:px-8 lg:px-10 glacial-wash overflow-hidden">
     <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-      <div class="lg:col-span-5 order-2 lg:order-1 relative reveal-curtain">
+      <div class="lg:col-span-5 order-2 lg:order-1 reveal-curtain">
         <div class="photo-canvas aspect-[4/5] rounded-3xl shadow-[0_32px_70px_-28px_rgba(20,58,89,0.22)]">
           <img
             src="/chef-surendra-in-black-uniform.webp"
@@ -101,17 +125,6 @@ const faqJsonLd = {
             class="scroll-photo-drift w-full h-full object-cover"
           />
         </div>
-        <div class="hidden sm:block absolute -bottom-8 -right-8 w-44 aspect-square photo-canvas rounded-2xl shadow-xl border-4 border-snow-white">
-          <img
-            src="/traditional-spices-and-ingredients.webp"
-            alt="Whole Himalayan spices and botanicals"
-            width="900"
-            height="900"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover"
-          />
-        </div>
       </div>
 
       <div class="lg:col-span-7 order-1 lg:order-2 space-y-7 lg:pl-6 reveal">
@@ -120,7 +133,7 @@ const faqJsonLd = {
           From Mountain Hearths to <span class="italic font-normal text-mountain-teal">Fine Tables</span>
         </h2>
         <p class="text-base sm:text-lg text-muted-slate leading-relaxed max-w-2xl">
-          Born in the snow-lined valleys of Uttarakhand and honed within the five-star kitchens of The Oberoi Group, Chef Surendra Rawat carries ancestral Garhwali ingredients into modern American fine dining — tempered with the delicacy of classical French patisserie.
+          Born in the snow-lined valleys of Uttarakhand and honed within the five-star kitchens of The Oberoi Group, Chef Surendra Rawat carries ancestral Garhwali ingredients into modern American fine dining, tempered with the delicacy of classical French patisserie.
         </p>
         <blockquote class="py-2 pl-6 border-l border-saffron-gold font-serif text-2xl sm:text-3xl italic text-glacial-slate leading-snug max-w-xl">
           “Good food is made with love, not just with a bunch of spices.”
@@ -138,11 +151,20 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <!-- Scroll-Driven Editorial Statement Ribbon -->
-  <div class="py-8 sm:py-12 overflow-hidden bg-snow-white select-none" aria-hidden="true">
-    <p class="scroll-ribbon-left font-serif text-4xl sm:text-6xl lg:text-7xl font-normal italic text-glacial-slate/[0.11] whitespace-nowrap tracking-[-0.02em]">
-      Garhwali Heritage &nbsp;·&nbsp; French Patisserie &nbsp;·&nbsp; Himalayan Warmth &nbsp;·&nbsp; Executive Craft &nbsp;·&nbsp; Garhwali Heritage &nbsp;·&nbsp; French Patisserie
-    </p>
+  <!-- Continuous Flowing Editorial Ticker -->
+  <div class="py-8 sm:py-10 overflow-hidden bg-snow-white border-y border-mountain-teal/10 select-none" aria-hidden="true">
+    <div class="marquee-wrapper marquee-mask">
+      <div class="animate-marquee items-center">
+        {[...ribbonItems, ...ribbonItems].map((phrase) => (
+          <span class="shrink-0 flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12">
+            <span class="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal italic text-glacial-slate/20 whitespace-nowrap tracking-[-0.02em]">
+              {phrase}
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-saffron-gold/55 shrink-0"></span>
+          </span>
+        ))}
+      </div>
+    </div>
   </div>
 
   <!-- Act IV: Asymmetric Unboxed Signature Creations Gallery -->
@@ -161,7 +183,6 @@ const faqJsonLd = {
           </a>
         </div>
 
-        <!-- Asymmetric Editorial Photo Grid (Zero Boxed Borders) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {safeDishes.slice(0, 4).map((dish: any, i: number) => {
             const isLead = i === 0
@@ -215,7 +236,6 @@ const faqJsonLd = {
                         class="w-full h-full object-cover"
                       />
                     )}
-                    <!-- Floating Snow-Frosted Caption Pill -->
                     <div class="absolute inset-x-3.5 bottom-3.5 frost-glass rounded-2xl px-4 py-3.5 flex items-end justify-between gap-3 transition-transform duration-500 group-hover:-translate-y-1">
                       <div class="min-w-0">
                         {dish.category && (
@@ -241,13 +261,21 @@ const faqJsonLd = {
     </section>
   )}
 
-  <!-- Act V: Editorial Cinema Reel (Zero-Iframe YouTube Facade) -->
+  <!-- Act V: Dine at India Palace Restaurant (Photos, Directions & Call) -->
+  <RestaurantShowcase settings={settings} />
+
+  <!-- Act VI: Editorial Cinema Reel (Auto-Synced Latest YouTube Videos) -->
   {videos.length > 0 && (
-    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 glacial-wash">
+    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
       <div class="mx-auto max-w-7xl space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <p class="editorial-eyebrow">In Motion</p>
+            <p class="editorial-eyebrow flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#CC0000]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              Latest From YouTube
+            </p>
             <h2 class="display-section">
               Kitchen <span class="italic font-normal text-mountain-teal">Films &amp; Demos</span>
             </h2>
@@ -266,9 +294,11 @@ const faqJsonLd = {
               <article class={`${isLead ? 'lg:col-span-7' : 'lg:col-span-5'} reveal-curtain reveal-delay-${i + 1} space-y-4`}>
                 <YouTubeFacade videoId={id} title={v.title} class="rounded-3xl shadow-[0_24px_55px_-28px_rgba(20,58,89,0.22)]" />
                 <div class="space-y-1 px-1">
-                  {v.channel && (
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron-deep">{v.channel}</p>
-                  )}
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]">
+                    <span class="text-saffron-deep">{v.channel || 'Chef Surendra Rawat'}</span>
+                    {v.date && <span class="text-mountain-teal/40">·</span>}
+                    {v.date && <span class="text-mountain-teal">{v.date}</span>}
+                  </div>
                   <h3 class="font-serif text-2xl sm:text-3xl font-medium text-glacial-slate leading-snug">
                     {v.title}
                   </h3>
@@ -281,9 +311,9 @@ const faqJsonLd = {
     </section>
   )}
 
-  <!-- Act VI: Unboxed Magazine Press Index -->
+  <!-- Act VII: Unboxed Magazine Press Index -->
   {safePress.length > 0 && (
-    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
+    <section class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 glacial-wash">
       <div class="mx-auto max-w-6xl space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
           <div class="space-y-3">
@@ -328,31 +358,85 @@ const faqJsonLd = {
     </section>
   )}
 
-  <!-- Act VII: Open Typographic Guest Acclaim Ribbon -->
-  {safeReviews.length > 0 && (
-    <section aria-label="Guest reviews" class="py-20 sm:py-28 bg-glacial-frost/60 overflow-hidden">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 mb-12 text-center space-y-2 reveal">
-        <p class="editorial-eyebrow">From The Dining Room</p>
-        <h2 class="display-section">Guest Reflections</h2>
+  <!-- Act VIII: Live Google Reviews & Guest Portraits Ribbon -->
+  {reviews.length > 0 && (
+    <section aria-label="Guest reviews" class="py-24 sm:py-28 bg-snow-white overflow-hidden">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-2.5">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-mountain-teal">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 01-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.07.72-2.45 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0012 24z"/>
+              <path fill="#FBBC05" d="M5.25 14.27A7.2 7.2 0 014.87 12c0-.79.14-1.56.38-2.27v-3.1H1.25A12 12 0 000 12c0 1.94.46 3.77 1.25 5.37l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 001.25 6.63l4 3.1c.95-2.85 3.61-4.97 6.75-4.97z"/>
+            </svg>
+            <span>India Palace Google Reviews · {googleReviewData.averageRating.toFixed(1)} ★</span>
+          </div>
+          <h2 class="display-section">Guest Reflections</h2>
+        </div>
+
+        <a
+          href={googleReviewData.googleMapsReviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-sweep text-sm font-semibold text-glacial-slate self-start md:self-auto"
+        >
+          Read All Reviews on Google ↗
+        </a>
       </div>
 
       <div class="marquee-wrapper marquee-mask">
         <div class="animate-marquee-slow items-start gap-12 sm:gap-16 py-4">
-          {[...safeReviews, ...safeReviews].map((r: any, idx: number) => (
+          {[...reviews, ...reviews].map((r, idx) => (
             <figure
-              aria-hidden={idx >= safeReviews.length ? 'true' : undefined}
-              class="shrink-0 w-80 sm:w-[26rem] space-y-4 px-2 border-l border-mountain-teal/20 pl-6"
+              aria-hidden={idx >= reviews.length ? 'true' : undefined}
+              class="shrink-0 w-80 sm:w-[27rem] space-y-5 border-l border-mountain-teal/20 pl-6"
             >
-              <div class="flex gap-1" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
-                {Array.from({ length: r.rating || 5 }).map(() => (
-                  <span class="text-saffron-gold text-sm" aria-hidden="true">★</span>
-                ))}
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex gap-1" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
+                  {Array.from({ length: r.rating || 5 }).map(() => (
+                    <span class="text-saffron-gold text-sm" aria-hidden="true">★</span>
+                  ))}
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-mountain-teal">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 01-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.07.72-2.45 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0012 24z"/>
+                    <path fill="#FBBC05" d="M5.25 14.27A7.2 7.2 0 014.87 12c0-.79.14-1.56.38-2.27v-3.1H1.25A12 12 0 000 12c0 1.94.46 3.77 1.25 5.37l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 001.25 6.63l4 3.1c.95-2.85 3.61-4.97 6.75-4.97z"/>
+                  </svg>
+                  {r.source}
+                </span>
               </div>
+
               <blockquote class="font-serif text-xl sm:text-2xl italic text-glacial-slate leading-snug line-clamp-4">
                 “{r.text}”
               </blockquote>
-              <figcaption class="text-xs font-semibold uppercase tracking-[0.18em] text-mountain-teal">
-                — {r.author}
+
+              <figcaption class="flex items-center gap-3.5 pt-1">
+                {r.avatar ? (
+                  <img
+                    src={r.avatar}
+                    alt={r.author}
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="w-11 h-11 rounded-full object-cover ring-2 ring-ice-mist shrink-0"
+                  />
+                ) : (
+                  <span
+                    class="w-11 h-11 rounded-full bg-gradient-to-br from-ice-mist to-saffron-tint border border-mountain-teal/20 flex items-center justify-center font-serif text-base font-semibold text-glacial-slate shrink-0"
+                    aria-hidden="true"
+                  >
+                    {getInitials(r.author)}
+                  </span>
+                )}
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-glacial-slate truncate">{r.author}</p>
+                  <p class="text-xs text-muted-slate truncate">{r.date || 'India Palace, Wheaton'}</p>
+                </div>
               </figcaption>
             </figure>
           ))}
@@ -361,10 +445,10 @@ const faqJsonLd = {
     </section>
   )}
 
-  <!-- Act VIII: The Mountain Kitchen 3D Book Spread -->
+  <!-- Act IX: The Mountain Kitchen 3D Book Spread -->
   <BookBanner />
 
-  <!-- Act IX: Minimalist Hairline FAQ Accordion -->
+  <!-- Act X: Minimalist Hairline FAQ Accordion -->
   <section aria-labelledby="home-faq-heading" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-snow-white">
     <div class="mx-auto max-w-4xl space-y-12">
       <div class="text-center space-y-3 reveal">
@@ -393,7 +477,7 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <!-- Act X: Editorial Social Directory -->
+  <!-- Act XI: Editorial Social Directory -->
   <SocialBanner settings={settings} />
 
   <Footer slot="footer" settings={settings} />

@@ -39,6 +39,9 @@ export const reviewsQuery = `*[_type == "review"] | order(order asc) {
   _id,
   text,
   author,
+  avatar,
+  source,
+  date,
   rating
 }`
 

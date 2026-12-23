@@ -18,11 +18,11 @@ interface Props {
 }
 
 const {
-  title = 'Chef Surendra Rawat | Executive Chef — Himalayan Cuisine, Wheaton IL',
-  description = 'Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, author of The Mountain Kitchen, with 16+ years mastering Himalayan cuisine and French patisserie.',
+  title = 'Chef Surendra Rawat | Executive Chef, Himalayan Cuisine in Wheaton IL',
+  description = 'Chef Surendra Rawat is Executive Chef at India Palace Restaurant in Wheaton, IL. ACF 2026 Bronze Medalist, Oberoi alumnus, and author of The Mountain Kitchen with 16+ years in Himalayan cuisine and French patisserie.',
   canonical = 'https://chefsurendrarawat.com/',
   image = 'https://chefsurendrarawat.com/og-image.jpg',
-  imageAlt = 'Chef Surendra Rawat — Executive Chef specializing in Himalayan cuisine and French patisserie',
+  imageAlt = 'Chef Surendra Rawat, Executive Chef specializing in Himalayan cuisine and French patisserie',
   type = 'website',
   breadcrumbs = [],
   preloadHero = '',
@@ -81,9 +81,11 @@ const graph: Record<string, any>[] = [
     '@id': `${siteUrl}/#restaurant`,
     name: 'India Palace Restaurant',
     url: siteUrl,
+    image: `${siteUrl}/images/restaurant/dining-room.webp`,
     servesCuisine: ['Indian', 'Himalayan', 'North Indian'],
     telephone: '+1-224-261-5963',
     priceRange: '$$',
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=India+Palace+Restaurant+242+E+Geneva+Rd+Wheaton+IL+60187',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '242 E Geneva Rd',
@@ -160,8 +162,9 @@ const structuredData = {
   />
 
   <!-- Favicons, PWA & Indexing -->
-  <link rel="icon" type="image/jpeg" sizes="192x192" href="/icon-192.jpg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
@@ -170,6 +173,9 @@ const structuredData = {
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#FAFCFE" />
   <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Chef Rawat" />
   <meta name="author" content="Chef Surendra Rawat" />
   <meta name="publisher" content="Chef Surendra Rawat" />
   <meta name="geo.region" content="US-IL" />
@@ -250,6 +256,13 @@ const structuredData = {
     import { injectSpeedInsights } from '@vercel/speed-insights'
     inject()
     injectSpeedInsights()
+
+    // Register PWA Service Worker after load so LCP is never delayed
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {})
+      })
+    }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

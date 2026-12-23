@@ -46,8 +46,8 @@ const inquiryTypes = [
 
 const faqs = [
   { q: 'What areas do you serve?', a: 'Chicago metro including Wheaton, Naperville, Glen Ellyn, Lombard, Oak Brook, and all of DuPage County. Available throughout Illinois for larger engagements.' },
-  { q: 'How far in advance should I book?', a: '2–4 weeks for private dining and 4–6 weeks for catering or festival demos. Last-minute dates are accommodated when possible.' },
-  { q: 'Do you accommodate dietary restrictions?', a: 'Yes — vegetarian, vegan, gluten-free, dairy-free, nut allergies, and other dietary needs are thoughtfully tailored.' },
+  { q: 'How far in advance should I book?', a: '2 to 4 weeks for private dining and 4 to 6 weeks for catering or festival demos. Last-minute dates are accommodated when possible.' },
+  { q: 'Do you accommodate dietary restrictions?', a: 'Yes, vegetarian, vegan, gluten-free, dairy-free, nut allergies, and other dietary needs are thoughtfully tailored.' },
   { q: 'What is the minimum guest count?', a: 'No minimum for private dining. Curated catering typically serves gatherings of 20 or more guests.' },
   { q: 'Do you offer tasting sessions?', a: 'Yes, private menu tastings are available for milestone events of 50+ guests.' },
 ]
@@ -55,7 +55,7 @@ const faqs = [
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Chef Surendra Rawat — Private Dining & Culinary Services',
+  name: 'Chef Surendra Rawat Private Dining and Culinary Services',
   url: 'https://chefsurendrarawat.com/contact',
   telephone: '+1-224-261-5963',
   email,
@@ -82,7 +82,7 @@ const faqJsonLd = {
 }
 ---
 <Layout
-  title="Contact & Private Dining | Chef Surendra Rawat — Wheaton & Chicago"
+  title="Contact & Private Dining | Chef Surendra Rawat, Wheaton & Chicago"
   description="Inquire with Executive Chef Surendra Rawat for private dining, culinary collaborations, custom patisserie, media/press, or live cooking demonstrations in Wheaton and Chicago."
   canonical="https://chefsurendrarawat.com/contact"
   breadcrumbs={[
@@ -132,13 +132,27 @@ const faqJsonLd = {
         <!-- Direct Kitchen Desk -->
         <div class="space-y-4 reveal reveal-delay-1">
           <p class="editorial-eyebrow">Direct Kitchen Desk</p>
-          <div class="space-y-2 text-sm">
+          <div class="space-y-2.5 text-sm">
             <p class="font-serif text-2xl font-medium text-glacial-slate">{restaurantName}</p>
-            <p>
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="link-sweep hover:text-glacial-slate">
-                {address}
+            <p class="text-muted-slate">{address}</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=India+Palace+Restaurant+242+E+Geneva+Rd+Wheaton+IL+60187"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost !py-2 !px-4 !text-xs"
+              >
+                Get Directions ↗
               </a>
-            </p>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost !py-2 !px-4 !text-xs"
+              >
+                Google Reviews ↗
+              </a>
+            </div>
             <div class="flex flex-col gap-1.5 pt-2">
               <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="link-sweep font-semibold text-glacial-slate self-start">
                 {phone}
@@ -182,7 +196,7 @@ const faqJsonLd = {
           <p class="editorial-eyebrow text-saffron-deep">Inquiry Delivered</p>
           <h2 class="display-section">Thank You for Reaching Out</h2>
           <p class="text-base sm:text-lg text-muted-slate max-w-lg leading-relaxed">
-            Your message has been delivered directly to Chef Surendra Rawat’s desk. Expect a personal reply within 24–48 hours.
+            Your message has been delivered directly to Chef Surendra Rawat’s desk. Expect a personal reply within 24 to 48 hours.
           </p>
           <button type="button" id="contact-reset-btn" class="btn-editorial cursor-pointer">
             Send Another Inquiry

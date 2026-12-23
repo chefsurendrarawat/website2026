@@ -1,0 +1,25 @@
+name: Daily Content Refresh
+
+on:
+  schedule:
+    # Runs daily at 11:00 UTC (6:00 AM Chicago CST) to sync latest YouTube uploads, Google reviews, and Sanity posts
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger-vercel-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy Hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not configured yet. Add it in GitHub Repo Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          echo "Triggered fresh production build on Vercel."

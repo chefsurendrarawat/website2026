@@ -147,7 +147,7 @@ h1, h2, h3, h4 {
   color: var(--color-glacial-slate);
 }
 
-/* Soft atmospheric light washes — seamless section flow (ZERO harsh boxes) */
+/* Soft atmospheric light washes for seamless section flow */
 .silk-canvas {
   background:
     radial-gradient(900px circle at 12% 8%, rgba(237, 244, 250, 0.9), transparent 62%),
